@@ -1,0 +1,18 @@
+{
+  "name": "valley-frost-supply-storefront",
+  "private": true,
+  "version": "1.0.0",
+  "description": "B2B commercial fruit slushie and machine supply storefront for K-12 schools in Elk Grove & Northern California",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.109.0"
+  }
+}

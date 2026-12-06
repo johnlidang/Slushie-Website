@@ -1,0 +1,25 @@
+export const STORE_CONFIG = {
+  brandName: 'Valley Frost Supply',
+  tagline: 'Commercial Fruit Slushie & Machine Supply for K-12 Schools',
+  city: 'Elk Grove, CA',
+  warehouseAddress: '9240 Laguna Springs Dr, Suite 140, Elk Grove, CA 95758',
+  phone: '(916) 555-0194',
+  email: 'schools@valleyfrostsupply.example',
+  hours: 'Mon–Fri, 6:30 AM – 4:00 PM PST',
+  deliveryZones: [
+    'Elk Grove Unified',
+    'Sacramento County',
+    'Placer & Yolo Counties',
+    'San Joaquin Valley',
+    'East & North Bay Districts',
+  ],
+  freeDeliveryThreshold: 500,
+  flatDeliveryFee: 45,
+  paymentTerms: 'Net 30 • School District Purchase Orders Accepted',
+  categories: [
+    { id: 'all', label: 'All Products' },
+    { id: 'concentrates', label: 'Concentrates & Syrups' },
+    { id: 'machines', label: 'Commercial Machines' },
+    { id: 'supplies', label: 'Cups, Straws & Parts' },
+  ],
+};
