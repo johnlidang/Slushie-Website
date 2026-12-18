@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tropic Beverage Distributors — Inventory &amp; Order Dispatch Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/admin.css" />
+  </head>
+  <body class="admin-body">
+    <!-- Sticky Operations Header -->
+    <header class="site-header admin-header">
+      <div class="container header-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Tropic Beverage Distributors</span>
+            <span class="brand-sub">Elk Grove Warehouse • Inventory &amp; Order Dispatch</span>
+          </span>
+        </div>
+
+        <div class="header-actions">
+          <span id="admin-mode-pill" class="db-status-pill is-demo">Checking connection…</span>
+          <button type="button" id="admin-reset-demo-btn" class="btn btn-secondary btn-sm" hidden>
+            Reset Demo Data
+          </button>
+          <button type="button" id="admin-signout-btn" class="btn btn-secondary btn-sm" hidden>
+            Sign Out
+          </button>
+          <a href="/" class="btn btn-navy btn-sm">
+            ← View Storefront
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Staff Auth Gate (Shown only when Supabase is connected and no session is active) -->
+      <section id="admin-auth-gate" class="auth-gate-card" hidden>
+        <div class="auth-gate-inner">
+          <span class="section-kicker">Staff Operations Portal</span>
+          <h1>Sign In to Manage Inventory &amp; Orders</h1>
+          <p class="auth-note">
+            Create your staff login in <strong>Supabase → Authentication → Users</strong>, then sign in below to view school orders, update delivery dispatch, and adjust Elk Grove warehouse stock.
+          </p>
+          <form id="admin-login-form" class="auth-form">
+            <label class="field-label">
+              <span>Staff Email</span>
+              <input type="email" id="admin-login-email" class="admin-input" placeholder="dispatch@tropicbeveragedistributors.com" required />
+            </label>
+            <label class="field-label">
+              <span>Password</span>
+              <input type="password" id="admin-login-password" class="admin-input" placeholder="••••••••" required />
+            </label>
+            <div id="admin-login-error" class="cart-error-banner" hidden></div>
+            <button type="submit" class="btn btn-primary btn-lg" id="admin-login-submit">
+              Sign In to Operations Portal
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Main Operations Dashboard -->
+      <div id="admin-dashboard" hidden>
+        <!-- KPI Summary Strip -->
+        <section class="kpi-grid" aria-label="Operations summary metrics">
+          <article class="kpi-card">
+            <span class="kpi-label">Total Order Revenue</span>
+            <strong class="kpi-value tabular-nums" id="kpi-revenue">$0.00</strong>
+            <span class="kpi-sub" id="kpi-revenue-sub">Paid vs Open PO breakdown</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Active Deliveries</span>
+            <strong class="kpi-value tabular-nums" id="kpi-active-deliveries">0</strong>
+            <span class="kpi-sub" id="kpi-deliveries-sub">Received, packed, or en route</span>
+          </article>
+
+          <article class="kpi-card" id="kpi-low-stock-card">
+            <span class="kpi-label">Low Stock Alerts</span>
+            <strong class="kpi-value tabular-nums" id="kpi-low-stock">0</strong>
+            <span class="kpi-sub" id="kpi-low-stock-sub">SKUs at or below reorder point</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Warehouse Units on Hand</span>
+            <strong class="kpi-value tabular-nums" id="kpi-total-units">0</strong>
+            <span class="kpi-sub" id="kpi-units-sub">Elk Grove hub cases, machines &amp; kits</span>
+          </article>
+        </section>
+
+        <!-- Portal Navigation Tabs -->
+        <div class="admin-tabs-bar" role="tablist" aria-label="Operations sections">
+          <button type="button" role="tab" class="admin-tab is-active" data-admin-tab="orders" aria-selected="true">
+            Orders &amp; Delivery Tracker
+            <span class="tab-count" id="tab-count-orders">0</span>
+          </button>
+          <button type="button" role="tab" class="admin-tab" data-admin-tab="inventory" aria-selected="false">
+            Warehouse Inventory
+            <span class="tab-count" id="tab-count-inventory">0</span>
+          </button>
+          <button type="button" role="tab" class="admin-tab" data-admin-tab="movements" aria-selected="false">
+            Stock Movement Ledger
+            <span class="tab-count" id="tab-count-movements">0</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: ORDERS & DELIVERY TRACKER -->
+        <section id="panel-orders" class="admin-panel" role="tabpanel">
+          <div class="panel-toolbar">
+            <div class="status-chips" id="order-status-chips">
+              <!-- Populated by admin.js -->
+            </div>
+            <div class="toolbar-right">
+              <select id="order-zone-filter" class="admin-select" aria-label="Filter by delivery zone">
+                <option value="all">All Delivery Zones</option>
+              </select>
+              <select id="order-payment-filter" class="admin-select" aria-label="Filter by payment method">
+                <option value="all">All Payments</option>
+                <option value="paid">Paid — Stripe</option>
+                <option value="unpaid_po">Net 30 PO</option>
+              </select>
+              <input
+                type="search"
+                id="order-search-input"
+                class="admin-input admin-search"
+                placeholder="Search Ref #, school, city, PO #..."
+                aria-label="Search orders"
+              />
+            </div>
+          </div>
+
+          <div id="orders-list" class="orders-list">
+            <!-- Populated by admin.js -->
+          </div>
+        </section>
+
+        <!-- TAB 2: WAREHOUSE INVENTORY -->
+        <section id="panel-inventory" class="admin-panel" role="tabpanel" hidden>
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <select id="inv-category-filter" class="admin-select" aria-label="Filter inventory by category">
+                <option value="all">All Categories</option>
+                <option value="concentrates">Concentrates &amp; Syrups</option>
+                <option value="machines">Commercial Machines</option>
+                <option value="supplies">Cups, Straws &amp; Parts</option>
+              </select>
+
+              <label class="smart-snacks-toggle" for="inv-low-stock-only">
+                <input type="checkbox" id="inv-low-stock-only" />
+                <span class="toggle-chip">Low Stock Only</span>
+              </label>
+
+              <input
+                type="search"
+                id="inv-search-input"
+                class="admin-input admin-search"
+                placeholder="Search SKU or product..."
+                aria-label="Search inventory"
+              />
+            </div>
+
+            <button type="button" id="open-add-product-btn" class="btn btn-primary">
+              + Add New Product
+            </button>
+          </div>
+
+          <div class="table-card">
+            <table class="inventory-table">
+              <thead>
+                <tr>
+                  <th>Product &amp; SKU</th>
+                  <th>Category</th>
+                  <th>On-Hand Stock</th>
+                  <th>Reorder At</th>
+                  <th>Health</th>
+                  <th>Base Price</th>
+                  <th>Quick Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-body">
+                <!-- Populated by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 3: STOCK MOVEMENT LEDGER -->
+        <section id="panel-movements" class="admin-panel" role="tabpanel" hidden>
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <select id="mov-reason-filter" class="admin-select" aria-label="Filter by movement reason">
+                <option value="all">All Movement Reasons</option>
+                <option value="order_placed">Order Placed (−)</option>
+                <option value="warehouse_restock">Warehouse Restock (+)</option>
+                <option value="manual_adjustment">Manual Audit Adjustment</option>
+                <option value="order_cancelled">Order Cancelled Restock (+)</option>
+                <option value="damaged_shrinkage">Damaged / Shrinkage (−)</option>
+              </select>
+              <input
+                type="search"
+                id="mov-search-input"
+                class="admin-input admin-search"
+                placeholder="Search product, Ref #, school destination..."
+                aria-label="Search stock movements"
+              />
+            </div>
+          </div>
+
+          <div class="table-card">
+            <table class="inventory-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Product &amp; SKU</th>
+                  <th>Change</th>
+                  <th>After</th>
+                  <th>Reason</th>
+                  <th>Reference</th>
+                  <th>Destination (Where It Went)</th>
+                </tr>
+              </thead>
+              <tbody id="movements-table-body">
+                <!-- Populated by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Adjust Stock Modal -->
+    <dialog id="adjust-stock-modal" class="admin-modal" aria-labelledby="adjust-modal-title">
+      <form id="adjust-stock-form" class="modal-form">
+        <div class="modal-header">
+          <div>
+            <h2 id="adjust-modal-title" class="modal-form-title">Adjust Warehouse Stock</h2>
+            <p id="adjust-modal-subtitle" class="modal-form-sub"></p>
+          </div>
+          <button type="button" class="icon-close-btn" data-close-dialog="adjust-stock-modal" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-form-body">
+          <input type="hidden" id="adjust-product-id" />
+
+          <div class="form-row-2">
+            <label class="field-label">
+              <span>Adjustment Mode</span>
+              <select id="adjust-mode" class="admin-select">
+                <option value="add">Restock (+ Add Units)</option>
+                <option value="deduct">Deduct (− Remove Units)</option>
+                <option value="set">Set Exact Count</option>
+              </select>
+            </label>
+
+            <label class="field-label">
+              <span id="adjust-qty-label">Quantity to Add</span>
+              <input type="number" id="adjust-qty-value" class="admin-input" min="0" value="10" required />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field-label">
+              <span>Reason</span>
+              <select id="adjust-reason" class="admin-select">
+                <option value="warehouse_restock">Warehouse Restock</option>
+                <option value="manual_adjustment">Physical Count Audit</option>
+                <option value="damaged_shrinkage">Damaged / Shrinkage</option>
+              </select>
+            </label>
+
+            <label class="field-label">
+              <span>Shipment / Audit Reference</span>
+              <input type="text" id="adjust-reference" class="admin-input" placeholder="e.g., PO-VENDOR-890" />
+            </label>
+          </div>
+
+          <label class="field-label">
+            <span>Notes (Optional)</span>
+            <input type="text" id="adjust-notes" class="admin-input" placeholder="Pallet receiving or warehouse bay note" />
+          </label>
+
+          <div id="adjust-error" class="cart-error-banner" hidden></div>
+        </div>
+
+        <div class="modal-form-footer">
+          <button type="button" class="btn btn-secondary" data-close-dialog="adjust-stock-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="adjust-submit-btn">Save Stock Update</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Add New Product Modal -->
+    <dialog id="add-product-modal" class="admin-modal" aria-labelledby="add-product-title">
+      <form id="add-product-form" class="modal-form">
+        <div class="modal-header">
+          <div>
+            <h2 id="add-product-title" class="modal-form-title">Add New Catalog Product</h2>
+            <p class="modal-form-sub">New items appear immediately on the Tropic Beverage Distributors storefront.</p>
+          </div>
+          <button type="button" class="icon-close-btn" data-close-dialog="add-product-modal" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-form-body">
+          <div class="form-row-2">
+            <label class="field-label">
+              <span>SKU *</span>
+              <input type="text" id="new-prod-sku" class="admin-input" placeholder="e.g., TBD-FJ-GP100" required />
+            </label>
+            <label class="field-label">
+              <span>Category *</span>
+              <select id="new-prod-category" class="admin-select" required>
+                <option value="concentrates">Concentrates &amp; Syrups</option>
+                <option value="machines">Commercial Machines</option>
+                <option value="supplies">Cups, Straws &amp; Parts</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field-label">
+            <span>Product Name *</span>
+            <input type="text" id="new-prod-name" class="admin-input" placeholder="e.g., Concord Grape 100% Fruit Juice Base" required />
+          </label>
+
+          <div class="form-row-3">
+            <label class="field-label">
+              <span>Unit Label</span>
+              <input type="text" id="new-prod-unit" class="admin-input" value="Case" required />
+            </label>
+            <label class="field-label">
+              <span>Base Price ($) *</span>
+              <input type="number" id="new-prod-price" class="admin-input" min="1" step="0.01" value="84.00" required />
+            </label>
+            <label class="field-label">
+              <span>Starting Stock *</span>
+              <input type="number" id="new-prod-stock" class="admin-input" min="0" value="25" required />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field-label">
+              <span>Low Stock Alert Threshold</span>
+              <input type="number" id="new-prod-reorder" class="admin-input" min="0" value="15" required />
+            </label>
+            <label class="checkbox-inline" style="align-self: end; padding-bottom: 8px;">
+              <input type="checkbox" id="new-prod-smart-snacks" />
+              <span>USDA Smart Snacks (100% Juice)</span>
+            </label>
+          </div>
+
+          <label class="field-label">
+            <span>Short Description *</span>
+            <input type="text" id="new-prod-desc" class="admin-input" placeholder="Case pack, mix ratio, and school program notes" required />
+          </label>
+
+          <div id="add-product-error" class="cart-error-banner" hidden></div>
+        </div>
+
+        <div class="modal-form-footer">
+          <button type="button" class="btn btn-secondary" data-close-dialog="add-product-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="add-product-submit">Create Product</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/src/admin.js"></script>
+  </body>
+</html>

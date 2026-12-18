@@ -6,7 +6,7 @@ import {
   subscribeProducts,
 } from '../data/products.js';
 
-const STORAGE_KEY = 'valley_frost_b2b_cart_v1';
+const STORAGE_KEY = 'tropic_bev_b2b_cart_v1';
 
 class CartStore {
   constructor() {

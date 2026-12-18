@@ -1,6 +1,9 @@
 import { getProductById } from './data/products.js';
 import { cartStore } from './state/cartStore.js';
-import { fetchCatalogProducts } from './services/storeApi.js';
+import {
+  fetchCatalogProducts,
+  verifyStripeReturnSession,
+} from './services/storeApi.js';
 import { createCatalogController } from './components/catalog.js';
 import { createProductModalController } from './components/productModal.js';
 import { createCartDrawerController } from './components/cartDrawer.js';
@@ -25,7 +28,7 @@ function showToast(message, { onViewCart } = {}) {
   toastContainer.appendChild(toast);
   setTimeout(() => {
     toast.remove();
-  }, 3800);
+  }, 4200);
 }
 
 const cartDrawer = createCartDrawerController({ cartStore });
@@ -66,22 +69,54 @@ if (heroSmartSnacksCta) {
   });
 }
 
-// Hydrate live products & Elk Grove inventory from Supabase (falls back cleanly if .env.local isn't set yet)
+// Hydrate live products & handle Stripe Checkout return (?checkout=success&session_id=...)
 const dbStatusPill = document.getElementById('db-status-pill');
 
-async function initDatabaseSync() {
-  const result = await fetchCatalogProducts();
-  if (!dbStatusPill) return;
+async function handleStripeReturnIfPresent() {
+  const params = new URLSearchParams(window.location.search);
+  const checkoutState = params.get('checkout');
+  const sessionId = params.get('session_id');
 
-  dbStatusPill.textContent = result.message;
-  dbStatusPill.classList.remove('is-live', 'is-demo', 'is-warn');
-  if (result.source === 'supabase') {
-    dbStatusPill.classList.add('is-live');
-  } else if (result.source === 'demo') {
-    dbStatusPill.classList.add('is-demo');
-  } else {
-    dbStatusPill.classList.add('is-warn');
+  if (!checkoutState) return;
+
+  // Clean URL immediately
+  window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+
+  if (checkoutState === 'cancelled') {
+    showToast('Stripe checkout was cancelled — your items are still saved in your cart.', {
+      onViewCart: () => cartDrawer.open(),
+    });
+    return;
+  }
+
+  if (checkoutState === 'success' && sessionId) {
+    try {
+      const confirmation = await verifyStripeReturnSession(sessionId);
+      cartStore.clearCart();
+      cartDrawer.showConfirmedOrder(confirmation);
+    } catch (err) {
+      showToast(`Stripe verification note: ${err.message}`, {
+        onViewCart: () => cartDrawer.open(),
+      });
+    }
   }
 }
 
-initDatabaseSync();
+async function initApp() {
+  const result = await fetchCatalogProducts();
+  if (dbStatusPill) {
+    dbStatusPill.textContent = result.message;
+    dbStatusPill.classList.remove('is-live', 'is-demo', 'is-warn');
+    if (result.source === 'supabase') {
+      dbStatusPill.classList.add('is-live');
+    } else if (result.source === 'demo') {
+      dbStatusPill.classList.add('is-demo');
+    } else {
+      dbStatusPill.classList.add('is-warn');
+    }
+  }
+
+  await handleStripeReturnIfPresent();
+}
+
+initApp();

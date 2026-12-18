@@ -4,7 +4,7 @@ export const FALLBACK_PRODUCTS = [
   // =========================================================================
   {
     id: 'conc-blue-razz-100',
-    sku: 'VF-FJ-BR100',
+    sku: 'TBD-FJ-BR100',
     category: 'concentrates',
     name: 'Blue Raspberry 100% Fruit Juice Slushie Base',
     shortDesc:
@@ -15,6 +15,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 84.0,
     smartSnacks: true,
     stockQuantity: 48,
+    reorderPoint: 15,
     badges: ['100% Fruit Juice', 'USDA Smart Snacks'],
     stockStatus: 'In Stock — Elk Grove Hub',
     quickSpecs: [
@@ -40,7 +41,7 @@ export const FALLBACK_PRODUCTS = [
   },
   {
     id: 'conc-strawberry-100',
-    sku: 'VF-FJ-SB100',
+    sku: 'TBD-FJ-SB100',
     category: 'concentrates',
     name: 'Strawberry Banana 100% Fruit Juice Slushie Base',
     shortDesc:
@@ -51,6 +52,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 86.0,
     smartSnacks: true,
     stockQuantity: 42,
+    reorderPoint: 15,
     badges: ['100% Fruit Juice', 'USDA Smart Snacks'],
     stockStatus: 'In Stock — Elk Grove Hub',
     quickSpecs: [
@@ -76,7 +78,7 @@ export const FALLBACK_PRODUCTS = [
   },
   {
     id: 'conc-mango-100',
-    sku: 'VF-FJ-MG100',
+    sku: 'TBD-FJ-MG100',
     category: 'concentrates',
     name: 'Tropical Mango 100% Fruit Juice Slushie Base',
     shortDesc:
@@ -87,6 +89,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 88.0,
     smartSnacks: true,
     stockQuantity: 36,
+    reorderPoint: 15,
     badges: ['100% Fruit Juice', 'USDA Smart Snacks'],
     stockStatus: 'In Stock — Elk Grove Hub',
     quickSpecs: [
@@ -112,7 +115,7 @@ export const FALLBACK_PRODUCTS = [
   },
   {
     id: 'conc-cherry-100',
-    sku: 'VF-FJ-WC100',
+    sku: 'TBD-FJ-WC100',
     category: 'concentrates',
     name: 'Wild Cherry 100% Fruit Juice Slushie Base',
     shortDesc:
@@ -123,6 +126,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 84.0,
     smartSnacks: true,
     stockQuantity: 34,
+    reorderPoint: 15,
     badges: ['100% Fruit Juice', 'USDA Smart Snacks'],
     stockStatus: 'In Stock — Elk Grove Hub',
     quickSpecs: [
@@ -148,7 +152,7 @@ export const FALLBACK_PRODUCTS = [
   },
   {
     id: 'conc-blue-razz-classic',
-    sku: 'VF-SY-BR51',
+    sku: 'TBD-SY-BR51',
     category: 'concentrates',
     name: 'Classic Blue Raspberry Slushie Syrup (5:1)',
     shortDesc:
@@ -159,6 +163,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 68.0,
     smartSnacks: false,
     stockQuantity: 60,
+    reorderPoint: 15,
     badges: ['High-Yield 5:1', 'Athletics & Events'],
     stockStatus: 'In Stock — Elk Grove Hub',
     quickSpecs: [
@@ -184,7 +189,7 @@ export const FALLBACK_PRODUCTS = [
   },
   {
     id: 'conc-mango-chamoy-classic',
-    sku: 'VF-SY-MC51',
+    sku: 'TBD-SY-MC51',
     category: 'concentrates',
     name: 'Mango Fiesta Concession Slushie Syrup (5:1)',
     shortDesc:
@@ -195,6 +200,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 72.0,
     smartSnacks: false,
     stockQuantity: 52,
+    reorderPoint: 15,
     badges: ['High-Yield 5:1', 'Athletics & Events'],
     stockStatus: 'In Stock — Elk Grove Hub',
     quickSpecs: [
@@ -224,9 +230,9 @@ export const FALLBACK_PRODUCTS = [
   // =========================================================================
   {
     id: 'mach-vf100-single',
-    sku: 'VF-EQ-100S',
+    sku: 'TBD-EQ-100S',
     category: 'machines',
-    name: 'VF-100 Single-Bowl Commercial Slushie Machine',
+    name: 'TB-100 Single-Bowl Commercial Slushie Machine',
     shortDesc:
       'Compact 3.2-gallon countertop granita freezer engineered for elementary campuses, snack bars, and satellite serving lines with tight counter footprints.',
     image: '/images/machine-single.jpg',
@@ -235,6 +241,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 1695.0,
     smartSnacks: false,
     stockQuantity: 7,
+    reorderPoint: 3,
     badges: ['NSF / UL Listed', '115V Plug & Play'],
     stockStatus: 'Ships in 24–48 Hrs — Elk Grove',
     quickSpecs: [
@@ -260,9 +267,9 @@ export const FALLBACK_PRODUCTS = [
   },
   {
     id: 'mach-vf200-double',
-    sku: 'VF-EQ-200D',
+    sku: 'TBD-EQ-200D',
     category: 'machines',
-    name: 'VF-200 Double-Bowl Commercial Slushie Machine',
+    name: 'TB-200 Double-Bowl Commercial Slushie Machine',
     shortDesc:
       'Our most popular K-12 school cafeteria unit. Dual independent 3.2-gallon bowls let you serve two 100% fruit juice flavors simultaneously on a standard 15A outlet.',
     image: '/images/machine-double.jpg',
@@ -271,6 +278,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 2495.0,
     smartSnacks: false,
     stockQuantity: 9,
+    reorderPoint: 3,
     badges: ['Most Popular K-12', 'NSF / UL Listed'],
     stockStatus: 'In Stock — Elk Grove Warehouse',
     quickSpecs: [
@@ -296,9 +304,9 @@ export const FALLBACK_PRODUCTS = [
   },
   {
     id: 'mach-vf300-triple',
-    sku: 'VF-EQ-300T',
+    sku: 'TBD-EQ-300T',
     category: 'machines',
-    name: 'VF-300 Triple-Bowl High-Volume Slushie Machine',
+    name: 'TB-300 Triple-Bowl High-Volume Slushie Machine',
     shortDesc:
       'Heavy-duty 3-bowl commercial freezer built for large comprehensive high schools (1,500+ students). Rapid freeze recovery handles back-to-back lunch bells effortlessly.',
     image: '/images/machine-triple.jpg',
@@ -307,6 +315,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 3295.0,
     smartSnacks: false,
     stockQuantity: 5,
+    reorderPoint: 3,
     badges: ['High-School Volume', 'NSF / UL Listed'],
     stockStatus: 'In Stock — Elk Grove Warehouse',
     quickSpecs: [
@@ -336,7 +345,7 @@ export const FALLBACK_PRODUCTS = [
   // =========================================================================
   {
     id: 'sup-cups-12oz',
-    sku: 'VF-SP-CUP12',
+    sku: 'TBD-SP-CUP12',
     category: 'supplies',
     name: '12 oz Clear PET Slushie Cups & Dome Lids Combo',
     shortDesc:
@@ -347,6 +356,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 98.0,
     smartSnacks: false,
     stockQuantity: 75,
+    reorderPoint: 15,
     badges: ['Portion-Line Marked', '1,000 Sets / Case'],
     stockStatus: 'In Stock — Elk Grove Hub',
     quickSpecs: [
@@ -370,7 +380,7 @@ export const FALLBACK_PRODUCTS = [
   },
   {
     id: 'sup-straws-spoon',
-    sku: 'VF-SP-STR2K',
+    sku: 'TBD-SP-STR2K',
     category: 'supplies',
     name: '8" Jumbo Individually Wrapped Spoon Straws',
     shortDesc:
@@ -381,6 +391,7 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 34.0,
     smartSnacks: false,
     stockQuantity: 90,
+    reorderPoint: 15,
     badges: ['Individually Wrapped', '2,000 / Case'],
     stockStatus: 'In Stock — Elk Grove Hub',
     quickSpecs: [
@@ -404,7 +415,7 @@ export const FALLBACK_PRODUCTS = [
   },
   {
     id: 'sup-gasket-kit',
-    sku: 'VF-PT-GSK12',
+    sku: 'TBD-PT-GSK12',
     category: 'supplies',
     name: 'Commercial Bowl Seal & Gasket Maintenance Kit',
     shortDesc:
@@ -415,16 +426,17 @@ export const FALLBACK_PRODUCTS = [
     basePrice: 49.0,
     smartSnacks: false,
     stockQuantity: 32,
+    reorderPoint: 8,
     badges: ['NSF H1 Food-Grade', 'OEM Fit'],
     stockStatus: 'In Stock — Elk Grove Hub',
     quickSpecs: [
       { label: 'Contents', value: '4-Piece Kit' },
-      { label: 'Fits Models', value: 'VF-100/200/300' },
+      { label: 'Fits Models', value: 'TB-100/200/300' },
       { label: 'Recommended', value: '1 Kit / Bowl / Yr' },
     ],
     specs: [
       { label: 'Kit Contents', value: '1× Main Silicone Bowl Gasket, 2× Piston O-Rings, 1× Auger Spring, 1× 4 oz NSF H1 Food-Grade Lube' },
-      { label: 'Machine Compatibility', value: 'Fits VF-100, VF-200, VF-300 & Standard 12L Commercial Slushie Hoppers' },
+      { label: 'Machine Compatibility', value: 'Fits TB-100, TB-200, TB-300 & Standard 12L Commercial Slushie Hoppers' },
       { label: 'Material Grade', value: 'FDA & NSF Food-Contact Certified Silicone & EPDM' },
       { label: 'Maintenance Cycle', value: 'Replace every 6–12 months per active bowl to prevent syrup seepage' },
       { label: 'Installation Time', value: 'Under 5 minutes — no specialty tools required' },
