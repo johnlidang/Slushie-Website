@@ -7,6 +7,7 @@ import {
 import { createCatalogController } from './components/catalog.js';
 import { createProductModalController } from './components/productModal.js';
 import { createCartDrawerController } from './components/cartDrawer.js';
+import { createPolicyDrawerController } from './components/policyDrawer.js';
 
 const toastContainer = document.getElementById('toast-container');
 
@@ -32,6 +33,14 @@ function showToast(message, { onViewCart } = {}) {
 }
 
 const cartDrawer = createCartDrawerController({ cartStore });
+const policyDrawer = createPolicyDrawerController();
+
+// Wire footer & support policy slide-over triggers
+document.querySelectorAll('[data-open-policy]').forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    policyDrawer.open(trigger.dataset.openPolicy, trigger);
+  });
+});
 
 function handleAddToCart(productId, quantity) {
   const product = getProductById(productId);
@@ -70,8 +79,6 @@ if (heroSmartSnacksCta) {
 }
 
 // Hydrate live products & handle Stripe Checkout return (?checkout=success&session_id=...)
-const dbStatusPill = document.getElementById('db-status-pill');
-
 async function handleStripeReturnIfPresent() {
   const params = new URLSearchParams(window.location.search);
   const checkoutState = params.get('checkout');
@@ -103,19 +110,7 @@ async function handleStripeReturnIfPresent() {
 }
 
 async function initApp() {
-  const result = await fetchCatalogProducts();
-  if (dbStatusPill) {
-    dbStatusPill.textContent = result.message;
-    dbStatusPill.classList.remove('is-live', 'is-demo', 'is-warn');
-    if (result.source === 'supabase') {
-      dbStatusPill.classList.add('is-live');
-    } else if (result.source === 'demo') {
-      dbStatusPill.classList.add('is-demo');
-    } else {
-      dbStatusPill.classList.add('is-warn');
-    }
-  }
-
+  await fetchCatalogProducts();
   await handleStripeReturnIfPresent();
 }
 

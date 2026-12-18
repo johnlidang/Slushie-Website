@@ -269,10 +269,7 @@
           </div>
 
           <div class="catalog-status-bar">
-            <div class="status-left">
-              <p id="catalog-results-count" class="results-count" aria-live="polite"></p>
-              <span id="db-status-pill" class="db-status-pill" aria-live="polite">Loading inventory…</span>
-            </div>
+            <p id="catalog-results-count" class="results-count" aria-live="polite"></p>
             <p class="bulk-hint">
               <strong>Bulk Tip:</strong> Order 5+ cases of any concentrate to unlock 6% off (10+ cases: 12% off).
             </p>
@@ -390,6 +387,16 @@
         </div>
 
         <div class="footer-col">
+          <h4>Policies &amp; Support</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-open-policy="privacy">Privacy Policy (CCPA/CPRA)</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-policy="terms">Terms of Service &amp; Net-30 PO Terms</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-policy="shipping">Shipping, Delivery &amp; Returns</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-policy="warranty">Equipment Warranty &amp; Service</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
           <h4>Elk Grove Distribution Hub</h4>
           <ul class="contact-list">
             <li>9240 Laguna Springs Dr, Suite 140<br />Elk Grove, CA 95758</li>
@@ -444,6 +451,17 @@
       <!-- Cart Footer / Summary -->
       <div id="cart-footer" class="cart-footer"></div>
     </aside>
+
+    <!-- Policies & Support Slide-Over Drawer -->
+    <div id="policy-backdrop" class="policy-backdrop" hidden></div>
+    <aside
+      id="policy-drawer"
+      class="policy-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="policy-drawer-title"
+      aria-hidden="true"
+    ></aside>
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
