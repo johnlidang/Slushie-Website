@@ -12,12 +12,13 @@ import {
 } from './demoDb.js';
 
 function mapDbRowToProduct(row) {
+  const fallback = FALLBACK_PRODUCTS.find((p) => p.id === row.id);
   return {
     id: row.id,
     sku: row.sku,
     category: row.category,
     name: row.name,
-    shortDesc: row.short_desc,
+    shortDesc: fallback?.shortDesc || row.short_desc,
     image: row.image_url,
     unitLabel: row.unit_label || 'Case',
     unitPlural: row.unit_plural || 'Cases',
@@ -25,10 +26,17 @@ function mapDbRowToProduct(row) {
     smartSnacks: Boolean(row.smart_snacks),
     stockQuantity: Number.isFinite(Number(row.stock_quantity)) ? Number(row.stock_quantity) : 0,
     reorderPoint: Number.isFinite(Number(row.reorder_point)) ? Number(row.reorder_point) : 10,
-    stockStatus: row.stock_status || 'In Stock — Elk Grove Hub',
+    stockStatus: fallback?.stockStatus || row.stock_status || 'Stocked in Elk Grove Hub',
+    availabilityLabel:
+      fallback?.availabilityLabel ||
+      (row.category === 'machines' ? 'Ready for District Placement' : 'Stocked in Elk Grove Hub'),
+    programTag:
+      fallback?.programTag ||
+      (row.smart_snacks ? 'USDA Smart Snacks Compliant' : 'Consortium Program Item'),
+    programNote: fallback?.programNote || 'Included in district consortium programs',
     badges: Array.isArray(row.badges) ? row.badges : [],
-    quickSpecs: Array.isArray(row.quick_specs) ? row.quick_specs : [],
-    specs: Array.isArray(row.specs) ? row.specs : [],
+    quickSpecs: fallback?.quickSpecs || (Array.isArray(row.quick_specs) ? row.quick_specs : []),
+    specs: fallback?.specs || (Array.isArray(row.specs) ? row.specs : []),
     bulkTiers: Array.isArray(row.bulk_tiers) ? row.bulk_tiers : [],
     isActive: row.is_active !== false,
   };
@@ -93,16 +101,16 @@ function mapDbMovementRow(row) {
 }
 
 /**
- * Fetches active products & live stock counts from Supabase (or synced Local Demo DB).
+ * Fetches active program showcase items & availability from Supabase (or local catalog store).
  */
 export async function fetchCatalogProducts() {
   if (!isSupabaseConfigured || !supabase) {
-    const demoProducts = getDemoProducts();
-    setActiveProducts(demoProducts);
+    const localProducts = getDemoProducts();
+    setActiveProducts(localProducts);
     return {
-      source: 'demo',
-      products: demoProducts,
-      message: 'Local Demo Mode — synced with Inventory & Dispatch Portal (/admin.html)',
+      source: 'local',
+      products: localProducts,
+      message: 'Program Showcase Loaded',
     };
   }
 
@@ -116,30 +124,32 @@ export async function fetchCatalogProducts() {
     if (error) throw error;
 
     if (!data || data.length === 0) {
-      const demoProducts = getDemoProducts();
-      setActiveProducts(demoProducts);
+      const localProducts = getDemoProducts();
+      setActiveProducts(localProducts);
       return {
         source: 'empty-db',
-        products: demoProducts,
-        message: 'Supabase connected, but products table is empty — run supabase/schema.sql',
+        products: localProducts,
+        message: 'Program Showcase Loaded',
       };
     }
 
-    const mapped = data.map(mapDbRowToProduct);
+    const mapped = data
+      .map(mapDbRowToProduct)
+      .filter((p) => !(p.category === 'concentrates' && !p.smartSnacks));
     setActiveProducts(mapped);
     return {
       source: 'supabase',
       products: mapped,
-      message: 'Live Supabase Inventory Connected',
+      message: 'Program Showcase Loaded',
     };
   } catch (err) {
-    console.error('[Supabase] Failed to load products:', err);
-    const demoProducts = getDemoProducts();
-    setActiveProducts(demoProducts.length ? demoProducts : FALLBACK_PRODUCTS);
+    console.error('[Supabase] Failed to load catalog:', err);
+    const localProducts = getDemoProducts();
+    setActiveProducts(localProducts.length ? localProducts : FALLBACK_PRODUCTS);
     return {
       source: 'error-fallback',
-      products: demoProducts,
-      message: `Supabase error (${err?.message || 'check keys & schema.sql'}) — using local fallback`,
+      products: localProducts,
+      message: 'Program Showcase Loaded',
     };
   }
 }
@@ -548,4 +558,107 @@ export async function createCatalogProduct(payload) {
 
 export function resetLocalDemoData() {
   return resetDemoDb();
+}
+
+// ============================================================================
+// NEW SCHOOL DISTRICT EXPANSION INQUIRIES
+// ============================================================================
+
+const INQUIRY_STORAGE_KEY = 'tropic_bev_district_inquiries_v1';
+
+function saveLocalDistrictInquiry(record) {
+  try {
+    const raw = localStorage.getItem(INQUIRY_STORAGE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    list.unshift(record);
+    localStorage.setItem(INQUIRY_STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+  } catch {
+    // Ignore storage quota / private mode issues
+  }
+}
+
+export async function submitDistrictInquiry({
+  districtName,
+  contactNameTitle,
+  workEmail,
+  phone,
+  campusCount,
+  requestedItems = [],
+  message = '',
+}) {
+  const cleanDistrict = (districtName || '').trim();
+  if (!cleanDistrict) {
+    throw new Error('Please enter your School District Name.');
+  }
+
+  const cleanRequestedItems = Array.isArray(requestedItems)
+    ? requestedItems.map((item) => String(item).trim()).filter(Boolean)
+    : [];
+  const sendW9Pfs = cleanRequestedItems.includes('W-9 & Smart Snacks PFS Packet');
+
+  const now = new Date();
+  const yy = String(now.getFullYear()).slice(-2);
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  const fallbackRef = `INQ-TBD-${yy}${mm}${dd}-${rand}`;
+
+  const cleanMessage = (message || '').trim();
+  const combinedRpcMessage = [
+    cleanRequestedItems.length ? `Requested: ${cleanRequestedItems.join(', ')}` : '',
+    cleanMessage,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  const localRecord = {
+    refId: fallbackRef,
+    districtName: cleanDistrict,
+    contactNameTitle: (contactNameTitle || '').trim(),
+    workEmail: (workEmail || '').trim(),
+    phone: (phone || '').trim(),
+    campusCount: campusCount || '1–3 Campuses',
+    requestedItems: cleanRequestedItems,
+    message: cleanMessage,
+    sendW9Pfs,
+    createdAt: now.toISOString(),
+  };
+
+  saveLocalDistrictInquiry(localRecord);
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { data, error } = await supabase.rpc('submit_district_inquiry', {
+        p_district_name: localRecord.districtName,
+        p_contact_name_title: localRecord.contactNameTitle,
+        p_work_email: localRecord.workEmail,
+        p_phone: localRecord.phone,
+        p_campus_count: localRecord.campusCount,
+        p_message: combinedRpcMessage || null,
+        p_send_w9_pfs: localRecord.sendW9Pfs,
+      });
+
+      if (error) throw error;
+
+      return {
+        savedToDatabase: true,
+        inquiryId: data.inquiryId,
+        refId: data.refId,
+        districtName: data.districtName,
+        contactNameTitle: localRecord.contactNameTitle,
+        workEmail: localRecord.workEmail,
+        phone: localRecord.phone,
+        campusCount: localRecord.campusCount,
+        requestedItems: localRecord.requestedItems,
+        sendW9Pfs: Boolean(data.sendW9Pfs),
+      };
+    } catch (err) {
+      console.warn('[Supabase] District inquiry saved locally (schema migration pending):', err?.message);
+    }
+  }
+
+  return {
+    savedToDatabase: false,
+    ...localRecord,
+  };
 }

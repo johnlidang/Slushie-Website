@@ -10,6 +10,14 @@ export function createPolicyDrawerController() {
   let activePolicyId = POLICIES[0].id;
   let lastTriggerEl = null;
 
+  function renderEmailContact() {
+    const email = STORE_CONFIG.email || '';
+    if (email.startsWith('[')) {
+      return `<strong>${escapeAttr(email)}</strong>`;
+    }
+    return `<a href="mailto:${escapeAttr(email)}">${escapeAttr(email)}</a>`;
+  }
+
   function render() {
     if (!drawer) return;
     const policy = getPolicyById(activePolicyId);
@@ -52,7 +60,7 @@ export function createPolicyDrawerController() {
     drawer.innerHTML = `
       <div class="policy-drawer-header">
         <div>
-          <span class="policy-kicker">Policies &amp; Support • ${escapeAttr(STORE_CONFIG.brandName)}</span>
+          <span class="policy-kicker">Consortium Policies &amp; Support • ${escapeAttr(STORE_CONFIG.brandName)}</span>
           <h2 id="policy-drawer-title" class="policy-drawer-title">${escapeAttr(policy.title)}</h2>
           <p class="policy-effective">${escapeAttr(policy.effectiveDate)} • ${escapeAttr(STORE_CONFIG.city)}</p>
         </div>
@@ -70,7 +78,7 @@ export function createPolicyDrawerController() {
 
       <div class="policy-drawer-body">
         <div class="policy-highlights-card">
-          <div class="policy-highlights-title">Key Highlights for School Buyers</div>
+          <div class="policy-highlights-title">Key Program Highlights</div>
           <ul>${highlightsHtml}</ul>
         </div>
         ${sectionsHtml}
@@ -78,8 +86,7 @@ export function createPolicyDrawerController() {
 
       <div class="policy-drawer-footer">
         <div class="policy-contact-line">
-          Questions? Call <strong>${escapeAttr(STORE_CONFIG.phone)}</strong> or email
-          <a href="mailto:${escapeAttr(STORE_CONFIG.email)}">${escapeAttr(STORE_CONFIG.email)}</a>
+          Questions? Call <strong>${escapeAttr(STORE_CONFIG.phone)}</strong> or email ${renderEmailContact()}
         </div>
         <button type="button" class="btn btn-navy btn-sm" data-policy-close>Close</button>
       </div>
@@ -112,12 +119,7 @@ export function createPolicyDrawerController() {
     backdrop.classList.remove('is-open');
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
-
-    // Only unlock body scroll if cart drawer isn't currently open
-    const cartDrawer = document.getElementById('cart-drawer');
-    if (!cartDrawer?.classList.contains('is-open')) {
-      document.body.classList.remove('drawer-open');
-    }
+    document.body.classList.remove('drawer-open');
 
     setTimeout(() => {
       if (!isOpen) backdrop.hidden = true;

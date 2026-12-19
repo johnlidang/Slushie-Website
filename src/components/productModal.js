@@ -1,30 +1,21 @@
-import {
-  getProductById,
-  getActiveTier,
-  getEffectiveUnitPrice,
-  formatCurrency,
-  escapeAttr,
-} from '../data/products.js';
+import { getProductById, escapeAttr } from '../data/products.js';
 
-export function createProductModalController({ onAddToCart }) {
+export function createProductModalController({ onRequestInfo }) {
   const dialog = document.getElementById('product-modal');
   const contentContainer = document.getElementById('product-modal-content');
 
   let activeProduct = null;
-  let currentQty = 1;
+  let lastTriggerEl = null;
 
   function renderModal() {
     if (!activeProduct) return;
 
     const product = activeProduct;
-    const activeTier = getActiveTier(product, currentQty);
-    const unitPrice = getEffectiveUnitPrice(product, currentQty);
-    const lineTotal = Math.round(unitPrice * currentQty * 100) / 100;
-    const stockQty = Number.isFinite(product.stockQuantity) ? product.stockQuantity : 0;
-    const isOutOfStock = stockQty <= 0;
-    const stockSummary = isOutOfStock
-      ? 'Currently Out of Stock'
-      : `${stockQty} ${stockQty === 1 ? product.unitLabel.toLowerCase() : product.unitPlural.toLowerCase()} available (${product.stockStatus})`;
+    const availabilityText =
+      product.availabilityLabel ||
+      (product.category === 'machines'
+        ? 'Ready for District Placement'
+        : 'Stocked in Elk Grove Hub');
 
     const badgesHtml = product.badges
       .map((badge) => {
@@ -39,25 +30,6 @@ export function createProductModalController({ onAddToCart }) {
       })
       .join('');
 
-    const tiersHtml = (product.bulkTiers || [])
-      .map((tier) => {
-        const tierUnitPrice =
-          Math.round(product.basePrice * (1 - tier.discountPct / 100) * 100) / 100;
-        const isCurrent = tier.minQty === activeTier.minQty;
-        return `
-          <tr
-            class="tier-row-btn ${isCurrent ? 'is-current-tier' : ''}"
-            data-tier-min="${tier.minQty}"
-            title="Click to select ${tier.minQty} ${tier.minQty === 1 ? product.unitLabel : product.unitPlural}"
-          >
-            <td>${tier.label}</td>
-            <td>${tier.discountPct > 0 ? `${tier.discountPct}% Off` : 'Standard'}</td>
-            <td><strong>${formatCurrency(tierUnitPrice)}</strong> / ${product.unitLabel}</td>
-          </tr>
-        `;
-      })
-      .join('');
-
     const specsHtml = product.specs
       .map(
         (spec) => `
@@ -69,9 +41,24 @@ export function createProductModalController({ onAddToCart }) {
       )
       .join('');
 
+    const isMachine = product.category === 'machines';
+    const programHeading = isMachine
+      ? 'Consortium Equipment Placement Coverage'
+      : product.smartSnacks
+        ? 'USDA Smart Snacks Consortium Supply'
+        : 'District Route Supply & Maintenance';
+    const programSummary = isMachine
+      ? 'Placed directly in participating California K-12 cafeterias—complete with Elk Grove delivery, installation, Brix calibration, preventative gasket service, and complimentary loaner support.'
+      : product.smartSnacks
+        ? 'Supplied on predictable Elk Grove & Northern California district routes with complete Product Formulation Statements (PFS) and 1/2-cup fruit crediting documentation.'
+        : 'Stocked locally in our Elk Grove warehouse and coordinated with your scheduled district route deliveries.';
+    const ctaLabel = isMachine
+      ? 'Request Machine Placement'
+      : 'Request Program Info & Sample Kit';
+
     contentContainer.innerHTML = `
       <div class="modal-header">
-        <span class="modal-sku-tag">SKU: ${product.sku} • ${stockSummary}</span>
+        <span class="modal-sku-tag">SKU: ${product.sku} • ${escapeAttr(availabilityText)}</span>
         <button type="button" class="icon-close-btn" data-modal-close aria-label="Close specifications">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="18" y1="6" x2="6" y2="18" />
@@ -104,74 +91,41 @@ export function createProductModalController({ onAddToCart }) {
           <h2 id="modal-product-title" class="modal-title">${product.name}</h2>
           <p class="modal-desc">${product.shortDesc}</p>
 
-          <div class="modal-order-box">
-            <div class="modal-price-summary">
-              <div>
-                <span class="modal-live-price">${formatCurrency(unitPrice)}</span>
-                <span class="price-unit">/ ${product.unitLabel}</span>
-                ${
-                  activeTier.discountPct > 0
-                    ? `<span class="cart-discount-pill" style="margin-left:8px;">${activeTier.discountPct}% Bulk Tier</span>`
-                    : ''
-                }
-              </div>
-              <div class="modal-live-line-total">
-                Line Total (${currentQty}): <strong>${formatCurrency(lineTotal)}</strong>
-              </div>
-            </div>
-
-            <div class="modal-buy-row">
-              <div class="qty-stepper" aria-label="Order quantity">
-                <button type="button" data-modal-action="dec" aria-label="Decrease quantity">−</button>
-                <input
-                  type="number"
-                  min="1"
-                  max="999"
-                  value="${currentQty}"
-                  id="modal-qty-input"
-                  aria-label="Quantity"
-                />
-                <button type="button" data-modal-action="inc" aria-label="Increase quantity">+</button>
-              </div>
-              <button type="button" class="btn btn-primary" data-modal-action="add" ${isOutOfStock ? 'disabled' : ''}>
-                ${isOutOfStock ? 'Out of Stock' : `Add ${currentQty} ${currentQty === 1 ? product.unitLabel : product.unitPlural} to Order`}
+          <div class="modal-program-box">
+            <div class="modal-program-kicker">${escapeAttr(programHeading)}</div>
+            <p class="modal-program-summary">${escapeAttr(programSummary)}</p>
+            <div class="modal-program-actions">
+              <button type="button" class="btn btn-primary" data-modal-action="request-info">
+                ${ctaLabel}
               </button>
             </div>
           </div>
 
-          <h3 class="modal-section-heading">Bulk Volume Pricing (Click a Tier to Apply)</h3>
-          <table class="tier-table">
-            <thead>
-              <tr>
-                <th>Order Volume</th>
-                <th>Discount</th>
-                <th>Unit Price</th>
-              </tr>
-            </thead>
-            <tbody>${tiersHtml}</tbody>
-          </table>
-
-          <h3 class="modal-section-heading">Product Specifications</h3>
+          <h3 class="modal-section-heading">Specifications &amp; Compliance</h3>
           <dl class="spec-list">${specsHtml}</dl>
         </div>
       </div>
     `;
   }
 
-  function open(productId) {
+  function open(productId, triggerEl = null) {
     const found = getProductById(productId);
     if (!found) return;
     activeProduct = found;
-    currentQty = 1;
+    lastTriggerEl = triggerEl || document.activeElement;
     renderModal();
     if (!dialog.open) {
       dialog.showModal();
     }
+    contentContainer.querySelector('[data-modal-close]')?.focus();
   }
 
   function close() {
     if (dialog.open) {
       dialog.close();
+    }
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
     }
   }
 
@@ -181,34 +135,12 @@ export function createProductModalController({ onAddToCart }) {
       return;
     }
 
-    const tierRow = event.target.closest('.tier-row-btn');
-    if (tierRow) {
-      currentQty = Math.max(1, parseInt(tierRow.dataset.tierMin, 10) || 1);
-      renderModal();
-      return;
-    }
-
-    const actionBtn = event.target.closest('[data-modal-action]');
-    if (!actionBtn || !activeProduct) return;
-
-    const action = actionBtn.dataset.modalAction;
-    if (action === 'dec') {
-      currentQty = Math.max(1, currentQty - 1);
-      renderModal();
-    } else if (action === 'inc') {
-      currentQty = Math.min(999, currentQty + 1);
-      renderModal();
-    } else if (action === 'add') {
-      onAddToCart(activeProduct.id, currentQty);
-      close();
-    }
-  });
-
-  contentContainer.addEventListener('change', (event) => {
-    if (event.target.id === 'modal-qty-input') {
-      const val = parseInt(event.target.value, 10);
-      currentQty = Number.isFinite(val) && val > 0 ? Math.min(999, val) : 1;
-      renderModal();
+    const actionBtn = event.target.closest('[data-modal-action="request-info"]');
+    if (actionBtn && activeProduct) {
+      const productToRequest = activeProduct;
+      const triggerToRestore = lastTriggerEl;
+      dialog.close();
+      onRequestInfo(productToRequest, triggerToRestore);
     }
   });
 
@@ -216,6 +148,12 @@ export function createProductModalController({ onAddToCart }) {
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) {
       close();
+    }
+  });
+
+  dialog.addEventListener('cancel', () => {
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      setTimeout(() => lastTriggerEl.focus(), 0);
     }
   });
 

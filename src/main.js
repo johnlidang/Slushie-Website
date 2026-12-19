@@ -1,39 +1,61 @@
-import { getProductById } from './data/products.js';
-import { cartStore } from './state/cartStore.js';
-import {
-  fetchCatalogProducts,
-  verifyStripeReturnSession,
-} from './services/storeApi.js';
+import { fetchCatalogProducts } from './services/storeApi.js';
 import { createCatalogController } from './components/catalog.js';
 import { createProductModalController } from './components/productModal.js';
-import { createCartDrawerController } from './components/cartDrawer.js';
 import { createPolicyDrawerController } from './components/policyDrawer.js';
+import { createDistrictInquiryModalController } from './components/districtInquiryModal.js';
 
-const toastContainer = document.getElementById('toast-container');
+const policyDrawer = createPolicyDrawerController();
+const districtInquiryModal = createDistrictInquiryModalController();
 
-function showToast(message, { onViewCart } = {}) {
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.innerHTML = `
-    <span>${message}</span>
-    ${onViewCart ? '<button type="button" class="toast-action-btn">View Order</button>' : ''}
-  `;
-
-  if (onViewCart) {
-    toast.querySelector('.toast-action-btn').addEventListener('click', () => {
-      toast.remove();
-      onViewCart();
-    });
+function getPresetOptions(presetName) {
+  if (presetName === 'piggyback') {
+    return {
+      presetNeeds: ['Consortium / Piggyback Bid Info', 'W-9 & Smart Snacks PFS Packet'],
+      modalTitle: 'Request Consortium & Piggyback Bid Info',
+    };
   }
-
-  toastContainer.appendChild(toast);
-  setTimeout(() => {
-    toast.remove();
-  }, 4200);
+  if (presetName === 'placement') {
+    return {
+      presetNeeds: ['Machine Placement Program', 'Consortium / Piggyback Bid Info'],
+      modalTitle: 'Request Machine Placement',
+    };
+  }
+  return {
+    presetNeeds: ['Machine Placement Program', 'Consortium / Piggyback Bid Info'],
+    modalTitle: 'Partner With Us / Join the Consortium',
+  };
 }
 
-const cartDrawer = createCartDrawerController({ cartStore });
-const policyDrawer = createPolicyDrawerController();
+function handleRequestInfo(product, triggerEl = null) {
+  if (!product) {
+    districtInquiryModal.open(triggerEl);
+    return;
+  }
+
+  if (product.category === 'machines') {
+    districtInquiryModal.open(triggerEl, {
+      presetNeeds: ['Machine Placement Program', 'Consortium / Piggyback Bid Info'],
+      modalTitle: 'Request Machine Placement',
+      prefillNote: `Interested in commercial machine placement for ${product.name} (SKU: ${product.sku}).`,
+    });
+    return;
+  }
+
+  if (product.category === 'concentrates') {
+    districtInquiryModal.open(triggerEl, {
+      presetNeeds: ['Free Sample Kit', 'W-9 & Smart Snacks PFS Packet'],
+      modalTitle: 'Request Program Info & Sample Kit',
+      prefillNote: `Interested in ${product.name} (SKU: ${product.sku}) for our district slushie program.`,
+    });
+    return;
+  }
+
+  districtInquiryModal.open(triggerEl, {
+    presetNeeds: ['Machine Placement Program', 'Consortium / Piggyback Bid Info'],
+    modalTitle: 'Request Program Info',
+    prefillNote: `Interested in consortium supply info for ${product.name} (SKU: ${product.sku}).`,
+  });
+}
 
 // Wire footer & support policy slide-over triggers
 document.querySelectorAll('[data-open-policy]').forEach((trigger) => {
@@ -42,76 +64,32 @@ document.querySelectorAll('[data-open-policy]').forEach((trigger) => {
   });
 });
 
-function handleAddToCart(productId, quantity) {
-  const product = getProductById(productId);
-  if (!product) return;
-
-  cartStore.addItem(productId, quantity);
-  const unitText = quantity === 1 ? product.unitLabel : product.unitPlural;
-  showToast(`Added ${quantity} ${unitText} of ${product.name}`, {
-    onViewCart: () => cartDrawer.open(),
+// Wire general Consortium Inquiry modal triggers
+document.querySelectorAll('[data-open-inquiry]').forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const preset = getPresetOptions(trigger.dataset.inquiryPreset);
+    districtInquiryModal.open(trigger, preset);
   });
-}
+});
 
 const productModal = createProductModalController({
-  onAddToCart: handleAddToCart,
+  onRequestInfo: handleRequestInfo,
 });
 
 const catalog = createCatalogController({
-  onAddToCart: handleAddToCart,
-  onOpenDetails: (productId) => productModal.open(productId),
+  onRequestInfo: handleRequestInfo,
+  onOpenDetails: (productId, triggerEl) => productModal.open(productId, triggerEl),
 });
 
-// Wire header & footer category jump links
+// Wire footer showcase category jump links
 document.querySelectorAll('[data-nav-category]').forEach((link) => {
   link.addEventListener('click', () => {
     catalog.setCategory(link.dataset.navCategory);
   });
 });
 
-// Wire hero Smart Snacks CTA
-const heroSmartSnacksCta = document.getElementById('hero-smart-snacks-cta');
-if (heroSmartSnacksCta) {
-  heroSmartSnacksCta.addEventListener('click', () => {
-    catalog.setCategory('concentrates', { smartSnacksOnly: true });
-    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
-  });
-}
-
-// Hydrate live products & handle Stripe Checkout return (?checkout=success&session_id=...)
-async function handleStripeReturnIfPresent() {
-  const params = new URLSearchParams(window.location.search);
-  const checkoutState = params.get('checkout');
-  const sessionId = params.get('session_id');
-
-  if (!checkoutState) return;
-
-  // Clean URL immediately
-  window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-
-  if (checkoutState === 'cancelled') {
-    showToast('Stripe checkout was cancelled — your items are still saved in your cart.', {
-      onViewCart: () => cartDrawer.open(),
-    });
-    return;
-  }
-
-  if (checkoutState === 'success' && sessionId) {
-    try {
-      const confirmation = await verifyStripeReturnSession(sessionId);
-      cartStore.clearCart();
-      cartDrawer.showConfirmedOrder(confirmation);
-    } catch (err) {
-      showToast(`Stripe verification note: ${err.message}`, {
-        onViewCart: () => cartDrawer.open(),
-      });
-    }
-  }
-}
-
 async function initApp() {
   await fetchCatalogProducts();
-  await handleStripeReturnIfPresent();
 }
 
 initApp();

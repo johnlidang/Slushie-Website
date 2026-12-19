@@ -1,12 +1,13 @@
+// PLACEHOLDER CONTACT INFO: Replace bracketed values below before production launch.
 export const STORE_CONFIG = {
   brandName: 'Tropic Beverage Distributors',
   shortCode: 'TBD',
-  tagline: 'Commercial Fruit Slushie & Machine Supply for K-12 Schools',
+  tagline: 'Turnkey School Slushie Consortium & Equipment Placement Program',
   city: 'Elk Grove, CA',
-  warehouseAddress: '9240 Laguna Springs Dr, Suite 140, Elk Grove, CA 95758',
-  phone: '(916) 555-0194',
-  email: 'orders@tropicbeveragedistributors.example',
-  hours: 'Mon–Fri, 6:30 AM – 4:00 PM PST',
+  warehouseAddress: '[Your Street Address], Elk Grove, CA [ZIP]',
+  phone: '[Your Phone Number]',
+  email: '[Your Email Address]',
+  hours: '[Your Business Hours — e.g., Mon–Fri, 6:30 AM – 4:00 PM PST]',
   deliveryZones: [
     'Elk Grove & Laguna',
     'Sacramento County',
@@ -17,7 +18,7 @@ export const STORE_CONFIG = {
   ],
   freeDeliveryThreshold: 500,
   flatDeliveryFee: 45,
-  paymentTerms: 'Stripe Card / ACH & Net 30 School District POs Accepted',
+  paymentTerms: 'California K-12 Consortium & Piggyback Contracts • District POs Accepted',
   fulfillmentStatuses: [
     { id: 'received', label: 'Received', tone: 'blue' },
     { id: 'packed', label: 'Packed', tone: 'amber' },
@@ -33,9 +34,9 @@ export const STORE_CONFIG = {
     'Warehouse Will-Call',
   ],
   categories: [
-    { id: 'all', label: 'All Products' },
-    { id: 'concentrates', label: 'Concentrates & Syrups' },
+    { id: 'all', label: 'All Program Items' },
+    { id: 'concentrates', label: '100% Fruit Juice Flavors' },
     { id: 'machines', label: 'Commercial Machines' },
-    { id: 'supplies', label: 'Cups, Straws & Parts' },
+    { id: 'supplies', label: 'Cups, Straws & Maintenance' },
   ],
 };

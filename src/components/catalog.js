@@ -1,12 +1,12 @@
 import { STORE_CONFIG } from '../data/storeConfig.js';
 import {
   getProducts,
+  getProductById,
   subscribeProducts,
-  formatCurrency,
   escapeAttr,
 } from '../data/products.js';
 
-export function createCatalogController({ onAddToCart, onOpenDetails }) {
+export function createCatalogController({ onRequestInfo, onOpenDetails }) {
   const tabsContainer = document.getElementById('category-tabs');
   const gridContainer = document.getElementById('product-grid');
   const resultsCountEl = document.getElementById('catalog-results-count');
@@ -63,6 +63,7 @@ export function createCatalogController({ onAddToCart, onOpenDetails }) {
           product.name,
           product.sku,
           product.shortDesc,
+          product.programTag || '',
           ...product.badges,
           ...product.quickSpecs.map((s) => `${s.label} ${s.value}`),
         ]
@@ -73,10 +74,8 @@ export function createCatalogController({ onAddToCart, onOpenDetails }) {
       return true;
     });
 
-    if (state.sortBy === 'price-asc') {
-      list = [...list].sort((a, b) => a.basePrice - b.basePrice);
-    } else if (state.sortBy === 'price-desc') {
-      list = [...list].sort((a, b) => b.basePrice - a.basePrice);
+    if (state.sortBy === 'smart-snacks') {
+      list = [...list].sort((a, b) => Number(b.smartSnacks) - Number(a.smartSnacks));
     } else if (state.sortBy === 'name-asc') {
       list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -90,35 +89,27 @@ export function createCatalogController({ onAddToCart, onOpenDetails }) {
     if (lower.includes('nsf') || lower.includes('popular') || lower.includes('volume')) {
       return 'badge-navy';
     }
-    if (lower.includes('5:1') || lower.includes('115v') || lower.includes('wrapped')) {
+    if (lower.includes('115v') || lower.includes('wrapped') || lower.includes('portion')) {
       return 'badge-blue';
     }
     return 'badge-slate';
-  }
-
-  function getBulkHintText(product) {
-    const discountTiers = (product.bulkTiers || []).filter((t) => t.discountPct > 0);
-    if (!discountTiers.length) return '';
-    return discountTiers
-      .map((t) => `${t.minQty}+ ${product.unitPlural.toLowerCase()}: ${t.discountPct}% off`)
-      .join(' • ');
   }
 
   function renderGrid() {
     const allProducts = getProducts();
     const filtered = getFilteredProducts();
     const activeCatLabel =
-      STORE_CONFIG.categories.find((c) => c.id === state.category)?.label || 'All Products';
+      STORE_CONFIG.categories.find((c) => c.id === state.category)?.label || 'All Program Items';
 
-    resultsCountEl.textContent = `Showing ${filtered.length} of ${allProducts.length} products in ${activeCatLabel}`;
+    resultsCountEl.textContent = `Showing ${filtered.length} of ${allProducts.length} program items in ${activeCatLabel}`;
 
     if (filtered.length === 0) {
       gridContainer.innerHTML = `
         <div class="empty-catalog">
-          <h3>No matching wholesale items found</h3>
-          <p>Try clearing your search or switching category tabs to view all available stock.</p>
+          <h3>No matching program items found</h3>
+          <p>Try clearing your search or switching category tabs to view all available machines and flavors.</p>
           <button type="button" class="btn btn-secondary" id="reset-filters-btn">
-            Reset Catalog Filters
+            Reset Showcase Filters
           </button>
         </div>
       `;
@@ -127,7 +118,6 @@ export function createCatalogController({ onAddToCart, onOpenDetails }) {
 
     gridContainer.innerHTML = filtered
       .map((product) => {
-        const bulkHint = getBulkHintText(product);
         const badgesHtml = product.badges
           .map((b) => `<span class="badge ${getBadgeClass(b)}">${b}</span>`)
           .join('');
@@ -144,13 +134,22 @@ export function createCatalogController({ onAddToCart, onOpenDetails }) {
           .join('');
 
         const safeName = escapeAttr(product.name);
-        const stockQty = Number.isFinite(product.stockQuantity) ? product.stockQuantity : 0;
-        const isOutOfStock = stockQty <= 0;
-        const isLowStock = stockQty > 0 && stockQty <= 5;
-        const stockClass = isOutOfStock ? 'is-out' : isLowStock ? 'is-low' : '';
-        const stockText = isOutOfStock
-          ? 'Out of Stock'
-          : `${stockQty} ${stockQty === 1 ? product.unitLabel.toLowerCase() : product.unitPlural.toLowerCase()} in stock`;
+        const availabilityText =
+          product.availabilityLabel ||
+          (product.category === 'machines'
+            ? 'Ready for District Placement'
+            : 'Stocked in Elk Grove Hub');
+        const programTag =
+          product.programTag ||
+          (product.category === 'machines'
+            ? 'Equipment Placement Program'
+            : product.smartSnacks
+              ? 'USDA Smart Snacks Compliant'
+              : 'Scheduled Route Supply');
+        const programNote =
+          product.programNote || 'Included in California K-12 consortium programs';
+        const ctaLabel =
+          product.category === 'machines' ? 'Request Machine Placement' : 'Request Program Info';
 
         return `
           <article class="product-card" data-product-id="${product.id}">
@@ -168,7 +167,7 @@ export function createCatalogController({ onAddToCart, onOpenDetails }) {
             <div class="product-body">
               <div class="product-meta-row">
                 <span class="product-sku">SKU: ${product.sku}</span>
-                <span class="stock-dot-label ${stockClass}">${stockText}</span>
+                <span class="stock-dot-label">${availabilityText}</span>
               </div>
 
               <h3 class="product-title">
@@ -183,36 +182,19 @@ export function createCatalogController({ onAddToCart, onOpenDetails }) {
                 ${specsHtml}
               </div>
 
-              <div class="product-pricing-block">
-                <div class="price-line">
-                  <span class="price-main">${formatCurrency(product.basePrice)}</span>
-                  <span class="price-unit">/ ${product.unitLabel}</span>
-                </div>
-                ${bulkHint ? `<div class="tier-callout">Bulk Pricing: ${bulkHint}</div>` : ''}
+              <div class="product-program-block">
+                <div class="program-tag-line">${escapeAttr(programTag)}</div>
+                <div class="program-note-line">${escapeAttr(programNote)}</div>
               </div>
 
               <div class="product-actions">
-                <div class="qty-stepper" aria-label="Quantity selector">
-                  <button type="button" data-action="dec-qty" aria-label="Decrease quantity" ${isOutOfStock ? 'disabled' : ''}>−</button>
-                  <input
-                    type="number"
-                    min="1"
-                    max="${isOutOfStock ? 1 : stockQty}"
-                    value="1"
-                    class="card-qty-input"
-                    aria-label="Quantity for ${safeName}"
-                    ${isOutOfStock ? 'disabled' : ''}
-                  />
-                  <button type="button" data-action="inc-qty" aria-label="Increase quantity" ${isOutOfStock ? 'disabled' : ''}>+</button>
-                </div>
-
-                <button type="button" class="btn btn-primary card-add-btn" data-action="add-to-cart" ${isOutOfStock ? 'disabled' : ''}>
-                  ${isOutOfStock ? 'Out of Stock' : 'Add to Order'}
+                <button type="button" class="btn btn-primary card-add-btn" data-action="request-info">
+                  ${ctaLabel}
                 </button>
               </div>
 
               <button type="button" class="card-specs-link" data-action="open-details">
-                View Full Specs &amp; Bulk Tiers →
+                View Full Specs &amp; Compliance →
               </button>
             </div>
           </article>
@@ -283,24 +265,15 @@ export function createCatalogController({ onAddToCart, onOpenDetails }) {
     const card = event.target.closest('.product-card');
     if (!card) return;
     const productId = card.dataset.productId;
-    const qtyInput = card.querySelector('.card-qty-input');
-
     const actionEl = event.target.closest('[data-action]');
     if (!actionEl) return;
 
     const action = actionEl.dataset.action;
-    if (action === 'dec-qty') {
-      const current = Math.max(1, parseInt(qtyInput.value, 10) || 1);
-      qtyInput.value = String(Math.max(1, current - 1));
-    } else if (action === 'inc-qty') {
-      const current = Math.max(1, parseInt(qtyInput.value, 10) || 1);
-      qtyInput.value = String(Math.min(999, current + 1));
-    } else if (action === 'add-to-cart') {
-      const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
-      onAddToCart(productId, qty);
-      qtyInput.value = '1';
+    if (action === 'request-info') {
+      const product = getProductById(productId);
+      if (product) onRequestInfo(product, actionEl);
     } else if (action === 'open-details') {
-      onOpenDetails(productId);
+      onOpenDetails(productId, actionEl);
     }
   });
 
@@ -310,7 +283,7 @@ export function createCatalogController({ onAddToCart, onOpenDetails }) {
     if (!media) return;
     event.preventDefault();
     const card = media.closest('.product-card');
-    if (card) onOpenDetails(card.dataset.productId);
+    if (card) onOpenDetails(card.dataset.productId, media);
   });
 
   subscribeProducts(() => {

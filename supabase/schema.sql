@@ -749,6 +749,91 @@ $$;
 revoke all on function public.admin_create_product(text, text, text, text, text, text, text, text, numeric, boolean, integer, integer, jsonb, jsonb, jsonb, jsonb) from public;
 grant execute on function public.admin_create_product(text, text, text, text, text, text, text, text, numeric, boolean, integer, integer, jsonb, jsonb, jsonb, jsonb) to authenticated;
 
+-- 7D. New School District Expansion Inquiries (Demo, Sample Kit & W-9 Requests)
+create table if not exists public.district_inquiries (
+  id uuid primary key default gen_random_uuid(),
+  inquiry_ref text unique not null,
+  district_name text not null,
+  contact_name_title text not null,
+  work_email text not null,
+  phone text not null,
+  campus_count text not null,
+  message text,
+  send_w9_pfs boolean not null default true,
+  status text not null default 'new' check (status in ('new', 'contacted', 'scheduled', 'closed')),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_district_inquiries_created on public.district_inquiries (created_at desc);
+
+alter table public.district_inquiries enable row level security;
+
+drop policy if exists "Staff can view district inquiries" on public.district_inquiries;
+create policy "Staff can view district inquiries"
+  on public.district_inquiries
+  for select
+  to authenticated
+  using (true);
+
+create or replace function public.submit_district_inquiry(
+  p_district_name text,
+  p_contact_name_title text,
+  p_work_email text,
+  p_phone text,
+  p_campus_count text,
+  p_message text default null,
+  p_send_w9_pfs boolean default true
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_id uuid;
+  v_ref text;
+  v_district text;
+begin
+  v_district := nullif(trim(p_district_name), '');
+  if v_district is null then
+    raise exception 'School District Name is required.';
+  end if;
+
+  v_ref := 'INQ-TBD-' || to_char(now(), 'YYMMDD') || '-' || lpad((floor(random() * 9000) + 1000)::int::text, 4, '0');
+
+  insert into public.district_inquiries (
+    inquiry_ref,
+    district_name,
+    contact_name_title,
+    work_email,
+    phone,
+    campus_count,
+    message,
+    send_w9_pfs
+  )
+  values (
+    v_ref,
+    v_district,
+    coalesce(nullif(trim(p_contact_name_title), ''), 'Nutrition Services Contact'),
+    coalesce(nullif(trim(p_work_email), ''), ''),
+    coalesce(nullif(trim(p_phone), ''), ''),
+    coalesce(nullif(trim(p_campus_count), ''), '1–3 Campuses'),
+    nullif(trim(p_message), ''),
+    coalesce(p_send_w9_pfs, true)
+  )
+  returning id into v_id;
+
+  return jsonb_build_object(
+    'inquiryId', v_id,
+    'refId', v_ref,
+    'districtName', v_district,
+    'sendW9Pfs', coalesce(p_send_w9_pfs, true)
+  );
+end;
+$$;
+
+grant execute on function public.submit_district_inquiry(text, text, text, text, text, text, boolean) to anon, authenticated;
+
 -- ============================================================================
 -- 8. SEED / REBRAND ELK GROVE K-12 CATALOG (Preserves Live Stock if Re-run)
 -- ============================================================================

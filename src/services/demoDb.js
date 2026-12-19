@@ -4,7 +4,7 @@ import {
   getEffectiveUnitPrice,
 } from '../data/products.js';
 
-const DEMO_DB_KEY = 'tropic_bev_demo_db_v1';
+const DEMO_DB_KEY = 'tropic_bev_demo_db_v2';
 
 function buildInitialSeedState() {
   const products = FALLBACK_PRODUCTS.map((p) => ({

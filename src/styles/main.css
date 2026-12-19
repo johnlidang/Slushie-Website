@@ -78,14 +78,16 @@ img {
 
 button,
 input,
-select {
+select,
+textarea {
   font-family: inherit;
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--brand-accent);
   outline-offset: 2px;
 }
@@ -166,16 +168,17 @@ select:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
   min-height: 74px;
 }
 
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   color: var(--text-primary);
+  flex-shrink: 0;
 }
 
 .brand-mark {
@@ -198,31 +201,35 @@ select:focus-visible {
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .brand-sub {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
+  flex-shrink: 0;
 }
 
 .nav-link {
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 8px 11px;
   border-radius: var(--radius-md);
+  white-space: nowrap;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -399,6 +406,18 @@ select:focus-visible {
   box-shadow: var(--shadow-xs);
 }
 
+.hero-eyebrow-heritage {
+  background: linear-gradient(90deg, #fffbeb 0%, #ffffff 100%);
+  border-color: #fcd34d;
+  color: #92400e;
+  padding: 7px 15px;
+}
+
+.hero-eyebrow-heritage svg {
+  color: #d97706;
+  flex-shrink: 0;
+}
+
 .eyebrow-dot {
   width: 8px;
   height: 8px;
@@ -550,6 +569,379 @@ select:focus-visible {
   width: 1px;
   height: 30px;
   background: var(--border-light);
+}
+
+/* ==========================================================================
+   Trusted By / Built for School Districts Strip
+   ========================================================================== */
+
+.district-trust-strip {
+  background: var(--bg-navy);
+  color: #ffffff;
+  padding: 26px 0 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.trust-strip-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #7dd3fc;
+  margin-bottom: 14px;
+}
+
+.trust-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.trust-stat-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.trust-stat-value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.trust-stat-desc {
+  font-size: 0.8125rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   About Our 20-Year Legacy Section
+   ========================================================================== */
+
+.legacy-section {
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-light);
+  padding: 72px 0;
+}
+
+.legacy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.legacy-lead {
+  font-size: 1.09375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+
+.legacy-body {
+  font-size: 0.96875rem;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+  line-height: 1.65;
+}
+
+.legacy-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.legacy-stat-badge {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-xs);
+}
+
+.legacy-stat-badge strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 800;
+  color: var(--brand-accent);
+  line-height: 1.2;
+}
+
+.legacy-stat-badge span {
+  display: block;
+  font-size: 0.78125rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+.legacy-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legacy-pillar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.legacy-pillar-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  margin: 0 0 5px;
+  color: var(--text-primary);
+}
+
+.legacy-pillar-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Partner With Us — New School Districts CTA Section
+   ========================================================================== */
+
+.partner-section {
+  background: #f6f8fa;
+  padding: 64px 0 72px;
+}
+
+.partner-card {
+  background: linear-gradient(135deg, #0f2942 0%, #093556 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 40px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 36px;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+}
+
+.partner-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  margin-bottom: 10px;
+}
+
+.partner-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  font-weight: 800;
+  margin: 0 0 12px;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.partner-desc {
+  margin: 0 0 18px;
+  color: #dbeafe;
+  font-size: 0.96875rem;
+  line-height: 1.6;
+}
+
+.partner-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #e0f2fe;
+}
+
+.partner-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.partner-checklist li::before {
+  content: '✓';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.partner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.btn-partner-primary {
+  background: #38bdf8;
+  color: #082f49;
+  font-weight: 800;
+  width: 100%;
+  text-align: center;
+}
+
+.btn-partner-primary:hover {
+  background: #7dd3fc;
+}
+
+.btn-partner-secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  width: 100%;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.btn-partner-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.partner-note {
+  text-align: center;
+  font-size: 0.78125rem;
+  color: #bae6fd;
+}
+
+/* ==========================================================================
+   New School District Inquiry Modal (<dialog>)
+   ========================================================================== */
+
+.inquiry-modal {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: min(600px, calc(100vw - 28px));
+  max-height: calc(100vh - 32px);
+  background: #ffffff;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.inquiry-modal::backdrop {
+  background: rgba(9, 28, 46, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.inquiry-modal-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 4px 0 0;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.inquiry-modal-body {
+  padding: 20px 24px 24px;
+  overflow-y: auto;
+}
+
+.inquiry-intro {
+  margin: 0 0 16px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.inquiry-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inquiry-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inquiry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.inquiry-field span {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.inquiry-textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.inquiry-checkbox-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  cursor: pointer;
+}
+
+.inquiry-checkbox-box input[type='checkbox'] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-accent);
+  flex-shrink: 0;
+}
+
+.inquiry-checkbox-box strong {
+  display: block;
+  font-size: 0.84375rem;
+  color: var(--text-primary);
+}
+
+.inquiry-checkbox-box small {
+  display: block;
+  font-size: 0.78125rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.inquiry-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
 }
 
 /* ==========================================================================
@@ -2088,7 +2480,7 @@ select:focus-visible {
   top: 0;
   right: 0;
   height: 100dvh;
-  width: min(600px, 100vw);
+  width: min(640px, 100vw);
   background: #ffffff;
   z-index: 80;
   display: flex;
@@ -2140,12 +2532,12 @@ select:focus-visible {
 
 .policy-tabs-strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   padding: 10px 24px;
   background: var(--bg-page);
   border-bottom: 1px solid var(--border-light);
-  overflow-x: auto;
   flex-shrink: 0;
 }
 
@@ -2153,9 +2545,9 @@ select:focus-visible {
   border: 1px solid var(--border-light);
   background: #ffffff;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.78125rem;
   font-weight: 600;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: var(--radius-full);
   cursor: pointer;
   white-space: nowrap;
@@ -2332,8 +2724,211 @@ select:focus-visible {
 }
 
 /* ==========================================================================
+   How Our Consortium Works — 3-Step Section
+   ========================================================================== */
+
+.how-it-works-section {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-light);
+  padding: 68px 0;
+}
+
+.consortium-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.consortium-step-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-xs);
+}
+
+.step-number-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: var(--bg-navy);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.step-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-accent);
+  margin-bottom: 6px;
+}
+
+.consortium-step-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.consortium-step-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.how-it-works-cta {
+  margin-top: 32px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Consortium Program Card & Modal Additions
+   ========================================================================== */
+
+.header-cta-btn {
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.product-program-block {
+  margin-top: auto;
+  padding: 11px 12px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.program-tag-line {
+  font-family: var(--font-display);
+  font-size: 0.84375rem;
+  font-weight: 700;
+  color: #0369a1;
+  line-height: 1.3;
+}
+
+.program-note-line {
+  font-size: 0.78125rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.modal-program-box {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.modal-program-kicker {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 6px;
+}
+
+.modal-program-summary {
+  margin: 0 0 14px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.modal-program-actions .btn {
+  width: 100%;
+}
+
+.inquiry-needs-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.inquiry-needs-fieldset legend {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.inquiry-needs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inquiry-need-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px 11px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.inquiry-need-option:hover {
+  border-color: var(--brand-accent);
+  background: #f0f9ff;
+}
+
+.inquiry-need-option:has(input:checked) {
+  background: #f0f9ff;
+  border-color: var(--brand-accent);
+}
+
+.inquiry-need-option input[type='checkbox'] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-accent);
+  flex-shrink: 0;
+}
+
+.inquiry-need-option strong {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.inquiry-need-option small {
+  display: block;
+  font-size: 0.725rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+
+@media (max-width: 1160px) {
+  .main-nav {
+    display: none;
+  }
+}
 
 @media (max-width: 1080px) {
   .product-grid {
@@ -2345,8 +2940,19 @@ select:focus-visible {
     gap: 36px;
   }
 
+  .trust-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .consortium-steps-grid,
   .program-cards {
     grid-template-columns: 1fr;
+  }
+
+  .legacy-grid,
+  .partner-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .footer-grid {
@@ -2356,10 +2962,6 @@ select:focus-visible {
 }
 
 @media (max-width: 780px) {
-  .main-nav {
-    display: none;
-  }
-
   .announcement-right {
     display: none;
   }
@@ -2383,6 +2985,39 @@ select:focus-visible {
     padding-inline: 16px;
   }
 
+  .header-inner {
+    min-height: 66px;
+    padding-block: 10px;
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    gap: 9px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-size: 0.9375rem;
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .brand-sub {
+    font-size: 0.6875rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+  }
+
   .product-grid {
     grid-template-columns: 1fr;
   }
@@ -2400,17 +3035,41 @@ select:focus-visible {
     padding: 12px 10px;
   }
 
-  .cart-trigger-label {
-    display: none;
-  }
-
-  .staff-portal-link span {
-    display: none;
+  .header-cta-btn {
+    padding: 8px 11px;
+    font-size: 0.78125rem;
   }
 
   .po-fields,
-  .po-fields-3 {
+  .po-fields-3,
+  .inquiry-row-2,
+  .inquiry-needs-grid {
     grid-template-columns: 1fr;
+  }
+
+  .trust-strip-grid,
+  .legacy-stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-card {
+    padding: 28px 20px;
+  }
+
+  .partner-actions {
+    padding: 18px;
+  }
+
+  .inquiry-modal-body {
+    padding: 16px;
+  }
+
+  .inquiry-modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .inquiry-modal-footer .btn {
+    width: 100%;
   }
 
   .spec-row {

@@ -1,6 +1,6 @@
 export const FALLBACK_PRODUCTS = [
   // =========================================================================
-  // CONCENTRATES & SYRUPS (CASE PACKS)
+  // 100% FRUIT JUICE CONCENTRATES (USDA SMART SNACKS COMPLIANT)
   // =========================================================================
   {
     id: 'conc-blue-razz-100',
@@ -8,7 +8,7 @@ export const FALLBACK_PRODUCTS = [
     category: 'concentrates',
     name: 'Blue Raspberry 100% Fruit Juice Slushie Base',
     shortDesc:
-      'USDA Smart Snacks compliant 100% fruit juice concentrate with natural flavors and zero added sugar. Top seller for elementary and middle school lunch lines.',
+      'USDA Smart Snacks compliant 100% fruit juice concentrate with natural flavors and zero added sugar. Top performer for elementary and middle school lunch lines.',
     image: '/images/concentrate-blue-raspberry.jpg',
     unitLabel: 'Case',
     unitPlural: 'Cases',
@@ -17,11 +17,14 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 48,
     reorderPoint: 15,
     badges: ['100% Fruit Juice', 'USDA Smart Snacks'],
-    stockStatus: 'In Stock — Elk Grove Hub',
+    stockStatus: 'Stocked in Elk Grove Hub',
+    availabilityLabel: 'Stocked in Elk Grove Hub',
+    programTag: 'USDA Smart Snacks Compliant',
+    programNote: 'Includes PFS & 1/2-cup fruit crediting sheets',
     quickSpecs: [
       { label: 'Case Pack', value: '6 × 0.5 Gal' },
       { label: 'Servings / Case', value: '240 (8 oz)' },
-      { label: 'Cost / Serving', value: '$0.35' },
+      { label: 'USDA Credit', value: '1/2 Cup Fruit' },
     ],
     specs: [
       { label: 'Case Size', value: '6 × 0.5-Gallon Cartons (3.0 Gal Concentrate)' },
@@ -35,8 +38,8 @@ export const FALLBACK_PRODUCTS = [
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 4, discountPct: 0, label: '1–4 Cases' },
-      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases (Save 6%)' },
-      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases (Save 12%)' },
+      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases' },
+      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases' },
     ],
   },
   {
@@ -45,7 +48,7 @@ export const FALLBACK_PRODUCTS = [
     category: 'concentrates',
     name: 'Strawberry Banana 100% Fruit Juice Slushie Base',
     shortDesc:
-      'Smooth, naturally sweet 100% fruit juice slushie concentrate formulated for K-12 meal programs. Smooth freeze consistency with no artificial dyes.',
+      'Smooth, naturally sweet 100% fruit juice slushie concentrate formulated for K-12 meal programs. Consistent freeze texture with no artificial dyes.',
     image: '/images/concentrate-strawberry.jpg',
     unitLabel: 'Case',
     unitPlural: 'Cases',
@@ -54,11 +57,14 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 42,
     reorderPoint: 15,
     badges: ['100% Fruit Juice', 'USDA Smart Snacks'],
-    stockStatus: 'In Stock — Elk Grove Hub',
+    stockStatus: 'Stocked in Elk Grove Hub',
+    availabilityLabel: 'Stocked in Elk Grove Hub',
+    programTag: 'USDA Smart Snacks Compliant',
+    programNote: 'Includes PFS & 1/2-cup fruit crediting sheets',
     quickSpecs: [
       { label: 'Case Pack', value: '6 × 0.5 Gal' },
       { label: 'Servings / Case', value: '240 (8 oz)' },
-      { label: 'Cost / Serving', value: '$0.36' },
+      { label: 'USDA Credit', value: '1/2 Cup Fruit' },
     ],
     specs: [
       { label: 'Case Size', value: '6 × 0.5-Gallon Cartons (3.0 Gal Concentrate)' },
@@ -72,8 +78,8 @@ export const FALLBACK_PRODUCTS = [
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 4, discountPct: 0, label: '1–4 Cases' },
-      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases (Save 6%)' },
-      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases (Save 12%)' },
+      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases' },
+      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases' },
     ],
   },
   {
@@ -91,11 +97,14 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 36,
     reorderPoint: 15,
     badges: ['100% Fruit Juice', 'USDA Smart Snacks'],
-    stockStatus: 'In Stock — Elk Grove Hub',
+    stockStatus: 'Stocked in Elk Grove Hub',
+    availabilityLabel: 'Stocked in Elk Grove Hub',
+    programTag: 'USDA Smart Snacks Compliant',
+    programNote: 'Includes PFS & 1/2-cup fruit crediting sheets',
     quickSpecs: [
       { label: 'Case Pack', value: '6 × 0.5 Gal' },
       { label: 'Servings / Case', value: '240 (8 oz)' },
-      { label: 'Cost / Serving', value: '$0.37' },
+      { label: 'USDA Credit', value: '1/2 Cup Fruit' },
     ],
     specs: [
       { label: 'Case Size', value: '6 × 0.5-Gallon Cartons (3.0 Gal Concentrate)' },
@@ -109,8 +118,8 @@ export const FALLBACK_PRODUCTS = [
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 4, discountPct: 0, label: '1–4 Cases' },
-      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases (Save 6%)' },
-      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases (Save 12%)' },
+      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases' },
+      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases' },
     ],
   },
   {
@@ -119,7 +128,7 @@ export const FALLBACK_PRODUCTS = [
     category: 'concentrates',
     name: 'Wild Cherry 100% Fruit Juice Slushie Base',
     shortDesc:
-      'Crisp, tart wild cherry 100% fruit juice concentrate with rich color and smooth granita texture. Ideal for middle and high school a la carte service.',
+      'Crisp, tart wild cherry 100% fruit juice concentrate with rich color and smooth granita texture. Ideal for middle and high school meal & a la carte service.',
     image: '/images/concentrate-cherry.jpg',
     unitLabel: 'Case',
     unitPlural: 'Cases',
@@ -128,11 +137,14 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 34,
     reorderPoint: 15,
     badges: ['100% Fruit Juice', 'USDA Smart Snacks'],
-    stockStatus: 'In Stock — Elk Grove Hub',
+    stockStatus: 'Stocked in Elk Grove Hub',
+    availabilityLabel: 'Stocked in Elk Grove Hub',
+    programTag: 'USDA Smart Snacks Compliant',
+    programNote: 'Includes PFS & 1/2-cup fruit crediting sheets',
     quickSpecs: [
       { label: 'Case Pack', value: '6 × 0.5 Gal' },
       { label: 'Servings / Case', value: '240 (8 oz)' },
-      { label: 'Cost / Serving', value: '$0.35' },
+      { label: 'USDA Credit', value: '1/2 Cup Fruit' },
     ],
     specs: [
       { label: 'Case Size', value: '6 × 0.5-Gallon Cartons (3.0 Gal Concentrate)' },
@@ -146,87 +158,13 @@ export const FALLBACK_PRODUCTS = [
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 4, discountPct: 0, label: '1–4 Cases' },
-      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases (Save 6%)' },
-      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases (Save 12%)' },
-    ],
-  },
-  {
-    id: 'conc-blue-razz-classic',
-    sku: 'TBD-SY-BR51',
-    category: 'concentrates',
-    name: 'Classic Blue Raspberry Slushie Syrup (5:1)',
-    shortDesc:
-      'High-yield 5:1 concession slushie syrup designed for athletic boosters, evening events, and fundraising stands with ultra-low per-cup cost.',
-    image: '/images/concentrate-blue-raspberry.jpg',
-    unitLabel: 'Case',
-    unitPlural: 'Cases',
-    basePrice: 68.0,
-    smartSnacks: false,
-    stockQuantity: 60,
-    reorderPoint: 15,
-    badges: ['High-Yield 5:1', 'Athletics & Events'],
-    stockStatus: 'In Stock — Elk Grove Hub',
-    quickSpecs: [
-      { label: 'Case Pack', value: '4 × 1 Gal' },
-      { label: 'Servings / Case', value: '384 (8 oz)' },
-      { label: 'Cost / Serving', value: '$0.18' },
-    ],
-    specs: [
-      { label: 'Case Size', value: '4 × 1-Gallon HDPE Jugs (4.0 Gal Syrup)' },
-      { label: 'Mix Ratio', value: '5:1 (5 Parts Water : 1 Part Syrup)' },
-      { label: 'Finished Yield', value: '24.0 Gallons (3,072 fl oz)' },
-      { label: 'Servings per Case', value: '384 servings (8 oz) or 256 servings (12 oz)' },
-      { label: 'Recommended Use', value: 'High School Athletics, Concession Stands, After-School Events' },
-      { label: 'Brix Target', value: '13.5°–14.5° Brix for Optimal Freeze Protection' },
-      { label: 'Shelf Life', value: '18 Months Ambient Unopened' },
-      { label: 'Case Weight', value: '43 lbs' },
-    ],
-    bulkTiers: [
-      { minQty: 1, maxQty: 4, discountPct: 0, label: '1–4 Cases' },
-      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases (Save 6%)' },
-      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases (Save 12%)' },
-    ],
-  },
-  {
-    id: 'conc-mango-chamoy-classic',
-    sku: 'TBD-SY-MC51',
-    category: 'concentrates',
-    name: 'Mango Fiesta Concession Slushie Syrup (5:1)',
-    shortDesc:
-      'Bold, sweet-tangy mango slushie syrup built for Northern California stadium concessions and school fundraisers. Pairs easily with Tajín or chamoy toppings.',
-    image: '/images/concentrate-mango.jpg',
-    unitLabel: 'Case',
-    unitPlural: 'Cases',
-    basePrice: 72.0,
-    smartSnacks: false,
-    stockQuantity: 52,
-    reorderPoint: 15,
-    badges: ['High-Yield 5:1', 'Athletics & Events'],
-    stockStatus: 'In Stock — Elk Grove Hub',
-    quickSpecs: [
-      { label: 'Case Pack', value: '4 × 1 Gal' },
-      { label: 'Servings / Case', value: '384 (8 oz)' },
-      { label: 'Cost / Serving', value: '$0.19' },
-    ],
-    specs: [
-      { label: 'Case Size', value: '4 × 1-Gallon HDPE Jugs (4.0 Gal Syrup)' },
-      { label: 'Mix Ratio', value: '5:1 (5 Parts Water : 1 Part Syrup)' },
-      { label: 'Finished Yield', value: '24.0 Gallons (3,072 fl oz)' },
-      { label: 'Servings per Case', value: '384 servings (8 oz) or 256 servings (12 oz)' },
-      { label: 'Recommended Use', value: 'Concession Stands, Student Store Events, Summer Programs' },
-      { label: 'Brix Target', value: '13.5°–14.5° Brix' },
-      { label: 'Shelf Life', value: '18 Months Ambient Unopened' },
-      { label: 'Case Weight', value: '43 lbs' },
-    ],
-    bulkTiers: [
-      { minQty: 1, maxQty: 4, discountPct: 0, label: '1–4 Cases' },
-      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases (Save 6%)' },
-      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases (Save 12%)' },
+      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases' },
+      { minQty: 10, maxQty: null, discountPct: 12, label: '10+ Cases' },
     ],
   },
 
   // =========================================================================
-  // COMMERCIAL SLUSHIE MACHINES
+  // COMMERCIAL SLUSHIE MACHINES (CONSORTIUM PLACEMENT PROGRAM)
   // =========================================================================
   {
     id: 'mach-vf100-single',
@@ -234,7 +172,7 @@ export const FALLBACK_PRODUCTS = [
     category: 'machines',
     name: 'TB-100 Single-Bowl Commercial Slushie Machine',
     shortDesc:
-      'Compact 3.2-gallon countertop granita freezer engineered for elementary campuses, snack bars, and satellite serving lines with tight counter footprints.',
+      'Compact 3.2-gallon countertop granita freezer placed in elementary campuses, snack bars, and satellite serving lines with tight counter footprints.',
     image: '/images/machine-single.jpg',
     unitLabel: 'Unit',
     unitPlural: 'Units',
@@ -243,7 +181,10 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 7,
     reorderPoint: 3,
     badges: ['NSF / UL Listed', '115V Plug & Play'],
-    stockStatus: 'Ships in 24–48 Hrs — Elk Grove',
+    stockStatus: 'Ready for District Placement',
+    availabilityLabel: 'Ready for District Placement',
+    programTag: 'Equipment Placement Program',
+    programNote: 'Delivered, installed & maintained by Elk Grove techs',
     quickSpecs: [
       { label: 'Capacity', value: '1 × 3.2 Gal (12L)' },
       { label: 'Electrical', value: '115V / 6.5A' },
@@ -257,12 +198,15 @@ export const FALLBACK_PRODUCTS = [
       { label: 'Net Weight', value: '62 lbs' },
       { label: 'Controls & Modes', value: 'Slush Freeze Mode, Overnight Refrigerated Standby Mode, LED Lid' },
       { label: 'Certifications', value: 'NSF-6 Sanitary Listed, UL / cUL Commercial Certified' },
-      { label: 'Warranty & Service', value: '2-Year Parts & Labor • 5-Year Compressor • Elk Grove Local Techs' },
+      {
+        label: 'Placement & Service',
+        value: 'Turnkey Installation, Brix Calibration, Preventative Maintenance & Loaner Backup',
+      },
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 1, discountPct: 0, label: '1 Unit' },
-      { minQty: 2, maxQty: 4, discountPct: 5, label: '2–4 Units (Save 5%)' },
-      { minQty: 5, maxQty: null, discountPct: 9, label: '5+ District Rollout (Save 9%)' },
+      { minQty: 2, maxQty: 4, discountPct: 5, label: '2–4 Units' },
+      { minQty: 5, maxQty: null, discountPct: 9, label: '5+ District Rollout' },
     ],
   },
   {
@@ -271,7 +215,7 @@ export const FALLBACK_PRODUCTS = [
     category: 'machines',
     name: 'TB-200 Double-Bowl Commercial Slushie Machine',
     shortDesc:
-      'Our most popular K-12 school cafeteria unit. Dual independent 3.2-gallon bowls let you serve two 100% fruit juice flavors simultaneously on a standard 15A outlet.',
+      'Our most popular K-12 school cafeteria placement unit. Dual independent 3.2-gallon bowls serve two 100% fruit juice flavors simultaneously on a standard 15A outlet.',
     image: '/images/machine-double.jpg',
     unitLabel: 'Unit',
     unitPlural: 'Units',
@@ -280,7 +224,10 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 9,
     reorderPoint: 3,
     badges: ['Most Popular K-12', 'NSF / UL Listed'],
-    stockStatus: 'In Stock — Elk Grove Warehouse',
+    stockStatus: 'Ready for District Placement',
+    availabilityLabel: 'Ready for District Placement',
+    programTag: 'Equipment Placement Program',
+    programNote: 'Delivered, installed & maintained by Elk Grove techs',
     quickSpecs: [
       { label: 'Capacity', value: '2 × 3.2 Gal (24L)' },
       { label: 'Electrical', value: '115V / 11A' },
@@ -294,12 +241,15 @@ export const FALLBACK_PRODUCTS = [
       { label: 'Net Weight', value: '106 lbs' },
       { label: 'Sanitation Design', value: 'Tool-Free Bowl Removal, Stainless Evaporator, Lockable Lids' },
       { label: 'Certifications', value: 'NSF-6 Sanitary Listed, UL / cUL Commercial Certified' },
-      { label: 'Warranty & Service', value: '2-Year Parts & Labor • 5-Year Compressor • Free Elk Grove Setup' },
+      {
+        label: 'Placement & Service',
+        value: 'Turnkey Setup, Staff Training, Preventative Gasket Service & Loaner Backup',
+      },
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 1, discountPct: 0, label: '1 Unit' },
-      { minQty: 2, maxQty: 4, discountPct: 5, label: '2–4 Units (Save 5%)' },
-      { minQty: 5, maxQty: null, discountPct: 9, label: '5+ District Rollout (Save 9%)' },
+      { minQty: 2, maxQty: 4, discountPct: 5, label: '2–4 Units' },
+      { minQty: 5, maxQty: null, discountPct: 9, label: '5+ District Rollout' },
     ],
   },
   {
@@ -308,7 +258,7 @@ export const FALLBACK_PRODUCTS = [
     category: 'machines',
     name: 'TB-300 Triple-Bowl High-Volume Slushie Machine',
     shortDesc:
-      'Heavy-duty 3-bowl commercial freezer built for large comprehensive high schools (1,500+ students). Rapid freeze recovery handles back-to-back lunch bells effortlessly.',
+      'Heavy-duty 3-bowl commercial freezer engineered for large comprehensive high schools (1,500+ students). Rapid freeze recovery handles back-to-back lunch bells effortlessly.',
     image: '/images/machine-triple.jpg',
     unitLabel: 'Unit',
     unitPlural: 'Units',
@@ -317,7 +267,10 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 5,
     reorderPoint: 3,
     badges: ['High-School Volume', 'NSF / UL Listed'],
-    stockStatus: 'In Stock — Elk Grove Warehouse',
+    stockStatus: 'Ready for District Placement',
+    availabilityLabel: 'Ready for District Placement',
+    programTag: 'Equipment Placement Program',
+    programNote: 'Delivered, installed & maintained by Elk Grove techs',
     quickSpecs: [
       { label: 'Capacity', value: '3 × 3.2 Gal (36L)' },
       { label: 'Electrical', value: '115V / 14.5A' },
@@ -331,17 +284,20 @@ export const FALLBACK_PRODUCTS = [
       { label: 'Net Weight', value: '148 lbs' },
       { label: 'Cooling System', value: 'High-Efficiency R290 Natural Refrigerant + Dual Condenser Fans' },
       { label: 'Certifications', value: 'NSF-6 Sanitary Listed, UL / cUL Commercial Certified' },
-      { label: 'Warranty & Service', value: '2-Year Parts & Labor • 5-Year Compressor • Loaner Unit Program' },
+      {
+        label: 'Placement & Service',
+        value: '24–48 Hr Local Elk Grove Tech Response & Complimentary Loaner Machine Program',
+      },
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 1, discountPct: 0, label: '1 Unit' },
-      { minQty: 2, maxQty: 4, discountPct: 5, label: '2–4 Units (Save 5%)' },
-      { minQty: 5, maxQty: null, discountPct: 9, label: '5+ District Rollout (Save 9%)' },
+      { minQty: 2, maxQty: 4, discountPct: 5, label: '2–4 Units' },
+      { minQty: 5, maxQty: null, discountPct: 9, label: '5+ District Rollout' },
     ],
   },
 
   // =========================================================================
-  // CUPS, STRAWS & PARTS
+  // CUPS, STRAWS & MAINTENANCE
   // =========================================================================
   {
     id: 'sup-cups-12oz',
@@ -358,24 +314,26 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 75,
     reorderPoint: 15,
     badges: ['Portion-Line Marked', '1,000 Sets / Case'],
-    stockStatus: 'In Stock — Elk Grove Hub',
+    stockStatus: 'Stocked in Elk Grove Hub',
+    availabilityLabel: 'Stocked in Elk Grove Hub',
+    programTag: 'Scheduled Route Supply',
+    programNote: 'Delivered alongside your district concentrate schedule',
     quickSpecs: [
       { label: 'Pack Size', value: '1,000 Sets' },
-      { label: 'Unit Cost', value: '$0.10 / set' },
+      { label: 'Portion Line', value: '8 fl oz Ring' },
       { label: 'Material', value: 'Clear #1 PET' },
     ],
     specs: [
       { label: 'Case Pack', value: '1,000 Clear 12 oz Cups + 1,000 Wide-Hole Dome Lids' },
       { label: 'Inner Sleeve Pack', value: '20 Sleeves × 50 Cups + 20 Sleeves × 50 Lids' },
-      { label: 'Cost per Cup & Lid Set', value: '$0.098 per set (base tier)' },
       { label: 'Material', value: 'BPA-Free Crystal-Clear #1 Recyclable PET Plastic' },
       { label: 'Portion Aid', value: 'Subtle 8 fl oz fill-line ring for USDA Smart Snacks compliance' },
       { label: 'Case Weight', value: '31 lbs' },
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 4, discountPct: 0, label: '1–4 Cases' },
-      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases (Save 6%)' },
-      { minQty: 10, maxQty: null, discountPct: 10, label: '10+ Cases (Save 10%)' },
+      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases' },
+      { minQty: 10, maxQty: null, discountPct: 10, label: '10+ Cases' },
     ],
   },
   {
@@ -393,10 +351,13 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 90,
     reorderPoint: 15,
     badges: ['Individually Wrapped', '2,000 / Case'],
-    stockStatus: 'In Stock — Elk Grove Hub',
+    stockStatus: 'Stocked in Elk Grove Hub',
+    availabilityLabel: 'Stocked in Elk Grove Hub',
+    programTag: 'Scheduled Route Supply',
+    programNote: 'Delivered alongside your district concentrate schedule',
     quickSpecs: [
       { label: 'Pack Size', value: '2,000 / Case' },
-      { label: 'Unit Cost', value: '$0.017 / straw' },
+      { label: 'Sanitation', value: 'Paper-Wrapped' },
       { label: 'Length', value: '8" Jumbo Bore' },
     ],
     specs: [
@@ -409,8 +370,8 @@ export const FALLBACK_PRODUCTS = [
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 4, discountPct: 0, label: '1–4 Cases' },
-      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases (Save 6%)' },
-      { minQty: 10, maxQty: null, discountPct: 10, label: '10+ Cases (Save 10%)' },
+      { minQty: 5, maxQty: 9, discountPct: 6, label: '5–9 Cases' },
+      { minQty: 10, maxQty: null, discountPct: 10, label: '10+ Cases' },
     ],
   },
   {
@@ -419,7 +380,7 @@ export const FALLBACK_PRODUCTS = [
     category: 'supplies',
     name: 'Commercial Bowl Seal & Gasket Maintenance Kit',
     shortDesc:
-      'Preventative semester maintenance kit for single, double, and triple-bowl 12L slushie dispensers. Prevents leaks and extends compressor & auger life.',
+      'Preventative semester maintenance kit for single, double, and triple-bowl 12L slushie dispensers. Prevents leaks and keeps cafeteria equipment running smoothly.',
     image: '/images/supplies-gasket-kit.jpg',
     unitLabel: 'Kit',
     unitPlural: 'Kits',
@@ -428,22 +389,25 @@ export const FALLBACK_PRODUCTS = [
     stockQuantity: 32,
     reorderPoint: 8,
     badges: ['NSF H1 Food-Grade', 'OEM Fit'],
-    stockStatus: 'In Stock — Elk Grove Hub',
+    stockStatus: 'Stocked in Elk Grove Hub',
+    availabilityLabel: 'Stocked in Elk Grove Hub',
+    programTag: 'Preventative Maintenance',
+    programNote: 'Stocked locally & covered in our service program',
     quickSpecs: [
       { label: 'Contents', value: '4-Piece Kit' },
       { label: 'Fits Models', value: 'TB-100/200/300' },
-      { label: 'Recommended', value: '1 Kit / Bowl / Yr' },
+      { label: 'Cycle', value: '6–12 Months' },
     ],
     specs: [
       { label: 'Kit Contents', value: '1× Main Silicone Bowl Gasket, 2× Piston O-Rings, 1× Auger Spring, 1× 4 oz NSF H1 Food-Grade Lube' },
       { label: 'Machine Compatibility', value: 'Fits TB-100, TB-200, TB-300 & Standard 12L Commercial Slushie Hoppers' },
       { label: 'Material Grade', value: 'FDA & NSF Food-Contact Certified Silicone & EPDM' },
       { label: 'Maintenance Cycle', value: 'Replace every 6–12 months per active bowl to prevent syrup seepage' },
-      { label: 'Installation Time', value: 'Under 5 minutes — no specialty tools required' },
+      { label: 'Program Support', value: 'Stocked in Elk Grove & serviced by our local technician team' },
     ],
     bulkTiers: [
       { minQty: 1, maxQty: 3, discountPct: 0, label: '1–3 Kits' },
-      { minQty: 4, maxQty: null, discountPct: 10, label: '4+ Kits (Save 10%)' },
+      { minQty: 4, maxQty: null, discountPct: 10, label: '4+ Kits' },
     ],
   },
 ];

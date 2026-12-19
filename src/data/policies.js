@@ -1,3 +1,5 @@
+import { STORE_CONFIG } from './storeConfig.js';
+
 export const POLICIES = [
   {
     id: 'privacy',
@@ -5,182 +7,181 @@ export const POLICIES = [
     title: 'Privacy Policy (California CCPA / CPRA)',
     effectiveDate: 'Effective December 2026',
     highlights: [
-      'We collect only school/district business contact, delivery dock, and Purchase Order information needed to fulfill orders.',
-      'Card & ACH payments are processed directly by Stripe (PCI-DSS Level 1) — Tropic Beverage Distributors never stores full card or bank numbers.',
-      'We do NOT sell or share school buyer personal information with third parties for cross-context advertising.',
-      'California buyers have full CCPA/CPRA rights to access, correct, or delete contact records.',
+      'We collect only school/district contact, campus count, and delivery dock details needed to coordinate consortium inquiries and scheduled service.',
+      'We do NOT sell or share school district contact information with third parties for cross-context behavioral advertising.',
+      'California Nutrition Directors and school contacts have full CCPA/CPRA rights to access, correct, or delete contact records.',
+      'Requests are verified directly through your district email and fulfilled within 45 calendar days.',
     ],
     sections: [
       {
-        heading: '1. Business & School Contact Information We Collect',
+        heading: '1. District & Contact Information We Collect',
         body: [
-          'When a K-12 school district, child nutrition department, charter campus, or booster buyer submits an order or quote request with Tropic Beverage Distributors, we collect business contact and fulfillment details: school or district name, buyer name, work email address, work telephone number, delivery street address, city, ZIP code, delivery zone, Purchase Order (PO) number, and order line-item history.',
-          'Local browser storage (localStorage) is used solely to preserve your active Order Cart items across page reloads.',
+          'When a California K-12 school district, child nutrition services director, or procurement coordinator submits a Consortium Partnership or Equipment Placement inquiry with Tropic Beverage Distributors, we collect business contact and program details: School District Name, Contact Name and Title, Work Email Address, Work Telephone Number, Number of Campuses, requested program materials (such as machine placement, sample kits, W-9/Smart Snacks PFS packets, or piggyback bid information), and campus delivery instructions.',
+          'Browser storage may be used locally to preserve submitted inquiry references during your session; we do not track visitors across external sites or serve third-party ad trackers.',
         ],
       },
       {
-        heading: '2. How We Use Information & Stripe Payment Security',
+        heading: '2. How We Use District Information',
         body: [
-          'We use your information strictly to verify warehouse stock, schedule Elk Grove and Northern California route deliveries, issue Net-30 district invoices, maintain equipment warranty/service logs, and send order confirmations.',
-          'Online card and ACH payments are handled directly through Stripe Checkout. Payment credentials are encrypted and processed on Stripe’s PCI-DSS Level 1 servers; Tropic Beverage Distributors receives only payment status, Stripe session/intent references, and billing contact metadata.',
+          'We use your information strictly to prepare consortium participation proposals, share W-9 and USDA Smart Snacks Product Formulation Statements (PFS), coordinate complimentary sample kits, schedule commercial equipment placement and preventative maintenance, and manage Elk Grove and Northern California route deliveries.',
         ],
       },
       {
         heading: '3. California Privacy Rights (CCPA / CPRA)',
         body: [
-          'Under the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA), California residents and school business contacts have the right to:',
+          'Under the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA), California residents and school district business contacts have the right to:',
         ],
         bullets: [
-          'Right to Know & Access: Request disclosure of the categories and specific pieces of personal information we hold about your buyer profile and order history.',
-          'Right to Delete: Request deletion of personal contact details no longer required for active Net-30 accounting, warranty fulfillment, or California public-procurement recordkeeping.',
-          'Right to Correct: Request correction of inaccurate district buyer emails, phone numbers, or campus delivery addresses.',
-          'Right to Non-Discrimination & No Sale/Sharing: Tropic Beverage Distributors does not sell or share personal information for cross-context behavioral advertising, and never penalizes buyers who exercise privacy rights.',
+          'Right to Know & Access: Request disclosure of the categories and specific pieces of personal information we hold about your district contact profile and program correspondence.',
+          'Right to Delete: Request deletion of personal contact details no longer required for active consortium agreements, equipment placement records, or California public-procurement recordkeeping.',
+          'Right to Correct: Request correction of inaccurate district emails, phone numbers, titles, or campus delivery addresses.',
+          'Right to Non-Discrimination & No Sale/Sharing: Tropic Beverage Distributors does not sell or share personal information for cross-context behavioral advertising, and never penalizes districts or contacts who exercise privacy rights.',
         ],
       },
       {
         heading: '4. Submitting a California Privacy Request',
         body: [
-          'To exercise any CCPA/CPRA right, email orders@tropicbeveragedistributors.example with the subject line "California Privacy Request" or call our Elk Grove office at (916) 555-0194. We verify identity using your district email or recent order reference and respond within 45 calendar days.',
+          `To exercise any CCPA/CPRA right, email ${STORE_CONFIG.email} with the subject line "California Privacy Request" or call our Elk Grove office at ${STORE_CONFIG.phone}. We verify identity using your district email or inquiry reference and respond within 45 calendar days.`,
         ],
       },
     ],
   },
   {
     id: 'terms',
-    shortLabel: 'Terms & Net-30',
-    title: 'Terms of Service & Net-30 PO Terms',
+    shortLabel: 'Consortium Terms',
+    title: 'Terms of Service & Consortium Program Terms',
     effectiveDate: 'Effective December 2026',
     highlights: [
-      'Approved California K-12 public school districts and pre-qualified accounts receive automatic Net-30 invoice billing.',
-      'Instant Stripe Card and ACH checkout is available for booster clubs, charter schools, and single-order buyers.',
-      'Bulk case and multi-unit equipment discounts calculate automatically in your Order Cart.',
-      'Orders may be modified or cancelled at no charge anytime before route truck dispatch from Elk Grove.',
+      'Open to California K-12 public school districts, county offices of education, and approved charter nutrition programs.',
+      'Districts may join directly or piggyback on eligible cooperative / consortium contract documentation.',
+      'Turnkey equipment placement is paired with scheduled supply of USDA Smart Snacks 100% fruit juice concentrates.',
+      'Approved California school districts are billed via official District Purchase Orders on Net-30 terms.',
     ],
     sections: [
       {
-        heading: '1. Commercial & Institutional Account Eligibility',
+        heading: '1. Consortium & Institutional Eligibility',
         body: [
-          'Tropic Beverage Distributors supplies commercial fruit slushie concentrates, NSF/UL commercial slushie equipment, and cafeteria consumables to K-12 school districts, nutrition services departments, charter campuses, athletic booster programs, and approved commercial foodservice operators across Northern California.',
+          'Tropic Beverage Distributors partners with California K-12 school districts, Child Nutrition Services departments, and public school food authorities through our School District Beverage Consortium & Equipment Placement Program.',
+          'Program terms, approved equipment allocations, and product specifications are finalized in writing with each participating district prior to campus installation.',
         ],
       },
       {
-        heading: '2. Approved School District Purchase Orders & Net-30 Terms',
+        heading: '2. Consortium Participation & Piggyback Contracts',
         body: [
-          'Public K-12 school districts and pre-approved institutional accounts may place orders using an official district Purchase Order (PO) number on Net-30 terms from the date of delivery and invoice issuance.',
-          'Invoices are payable via district check, ACH bank transfer, or corporate card. Past-due balances beyond 45 days may pause new Net-30 dispatch until accounts are brought current. Booster organizations or non-district buyers without an established Net-30 line may pay immediately at checkout via Stripe Card or ACH.',
+          'Eligible California school districts may participate by enrolling in our regional beverage consortium or utilizing approved piggybackable contract documentation where permitted under California Public Contract Code.',
+          'Upon request, our Elk Grove team provides complete vendor onboarding packets including a signed W-9, USDA Smart Snacks Product Formulation Statements (PFS), 1/2-cup fruit crediting sheets, and applicable consortium/piggyback documentation.',
         ],
       },
       {
-        heading: '3. Wholesale Pricing, Bulk Tiers & Tax Exemption',
+        heading: '3. District Purchase Orders & Net-30 Institutional Billing',
         body: [
-          'Displayed prices reflect wholesale case/unit rates in USD. Automatic bulk volume discounts apply per SKU quantity (e.g., 5–9 cases: 6% off; 10+ cases: 12% off; 2–4 commercial machines: 5% off; 5+ machines: 9% off).',
-          'Qualifying California K-12 meal program purchases and resale accounts with a valid CDTFA resale/exemption certificate on file are billed according to applicable California tax rules.',
+          'Participating public K-12 school districts operate under official District Purchase Orders (POs) with standard Net-30 invoice terms from the date of route delivery and invoice issuance.',
+          'Invoices are payable via district check or ACH transfer. Qualifying California K-12 child nutrition meal program purchases are billed in accordance with applicable California tax and exemption rules.',
         ],
       },
       {
-        heading: '4. Order Modifications & Cancellations',
+        heading: '4. Program Schedule Adjustments & Cancellations',
         body: [
-          'Orders can be adjusted or cancelled without penalty prior to staging and truck loading at our Elk Grove warehouse (9240 Laguna Springs Dr, Suite 140, Elk Grove, CA 95758). When an order is cancelled in our dispatch system, allocated inventory is automatically returned to warehouse stock.',
-          'Custom-configured pallet orders or non-stock special equipment requests cancelled after dispatch may be subject to carrier return freight.',
+          'Participating districts may adjust scheduled concentrate delivery quantities, pause deliveries during school breaks or summer recesses, or modify campus counts with advance notice prior to route truck staging in Elk Grove.',
         ],
       },
     ],
   },
   {
-    id: 'shipping',
-    shortLabel: 'Shipping & Returns',
-    title: 'Shipping, Delivery & Returns Policy',
+    id: 'delivery',
+    shortLabel: 'Delivery & Service',
+    title: 'Delivery & Service Policy',
     effectiveDate: 'Effective December 2026',
     highlights: [
-      'FREE local route delivery on all orders of $500 or more across Elk Grove, Sacramento, and Northern California.',
-      'Orders under $500 ship via a flat $45 regional route delivery fee from our Elk Grove hub.',
-      'Inspect machines upon delivery and report concealed freight damage within 48 hours for rapid replacement.',
-      'Unopened, sealed syrup & concentrate cases are returnable within 30 days on our local route trucks with zero restocking fee.',
+      'Direct company-fleet route delivery from our Elk Grove, CA distribution hub across Northern California school districts.',
+      'Predictable weekly and bi-weekly route schedules tailored to cafeteria receiving hours and central kitchens.',
+      'Liftgate delivery to ground level or school loading docks for all placed commercial slushie equipment.',
+      'Unopened, factory-sealed 100% fruit juice concentrate cases may be exchanged or returned on your next route truck with zero restocking fee.',
     ],
     sections: [
       {
-        heading: '1. Elk Grove & Sacramento Local Route Delivery',
+        heading: '1. Elk Grove & Northern California Route Delivery',
         body: [
-          'All in-stock concentrates, cups, straws, parts, and commercial machines ship directly from our Elk Grove distribution hub (9240 Laguna Springs Dr, Suite 140, Elk Grove, CA 95758).',
-          'We operate scheduled 24–48 hour company-fleet routes covering Elk Grove & Laguna, Sacramento County, Placer & Yolo Counties, Stockton & Lodi, and East & North Bay school districts. Please include loading dock hours, gate codes, or cafeteria receiving door instructions in your order details.',
+          `All 100% fruit juice concentrates, portion-control cups, wrapped spoon straws, and commercial equipment ship directly from our Elk Grove distribution hub (${STORE_CONFIG.warehouseAddress}).`,
+          'Our dedicated route drivers serve Elk Grove & Laguna, Sacramento County, Placer & Yolo Counties, Stockton & Lodi, and East & North Bay school districts on consistent schedules coordinated with your Child Nutrition Services team.',
         ],
       },
       {
-        heading: '2. Free Delivery Threshold & Regional Rates',
+        heading: '2. Cafeteria Receiving & Holiday Schedules',
         body: [
-          'Orders with a merchandise subtotal of $500.00 or more qualify for FREE Elk Grove & Northern California local route delivery. Orders under $500.00 incur a flat $45.00 delivery charge.',
-          'Commercial slushie machines include liftgate delivery to ground level or your school receiving dock.',
+          'During district onboarding, we record campus loading dock hours, gate access codes, and central kitchen vs. site-by-site delivery preferences. Scheduled deliveries automatically pause or shift around school holidays, minimum days, and summer breaks per your district calendar.',
         ],
       },
       {
-        heading: '3. Machine Freight Inspection & Damage Reporting',
+        heading: '3. Delivery Inspection & Transit Protection',
         body: [
-          'Upon delivery of any commercial slushie machine (TB-100, TB-200, TB-300), cafeteria or receiving staff should inspect the outer crate/carton, stainless housing, and clear polycarbonate hoppers before signing the delivery receipt.',
+          'Upon delivery of placed equipment or supply pallets, receiving staff should verify carton counts and inspect equipment housing and polycarbonate hoppers.',
         ],
         bullets: [
-          'Visible Damage: Note the damage directly on the driver’s delivery receipt/BOL and photograph the carton before unboxing.',
-          'Concealed Damage: Report any internal or concealed transit damage with photos to orders@tropicbeveragedistributors.example or (916) 555-0194 within 48 hours of delivery. We will dispatch a replacement hopper, part, or swap unit at zero cost to your district.',
+          'Visible Transit Issues: Note any carton or machine exterior issue on the driver delivery receipt.',
+          `Concealed Damage or Shortages: Contact our Elk Grove dispatch desk at ${STORE_CONFIG.email} or ${STORE_CONFIG.phone} within 48 hours and we will replace the item or swap equipment promptly at zero cost to the district.`,
         ],
       },
       {
-        heading: '4. Unopened Syrup & Concentrate Case Returns',
+        heading: '4. Unopened Case Exchanges & Returns',
         body: [
-          'Unopened, factory-sealed cases of 100% fruit juice concentrates, concession syrups, cups, and wrapped spoon straws may be returned or exchanged within 30 calendar days of delivery in clean, resalable cartons.',
-          'Returns picked up during your district’s next scheduled Elk Grove/Sacramento route delivery carry a $0 restocking fee. Opened foodservice jugs, cartons, or broken sleeves cannot be accepted for return under California food safety regulations.',
+          'Unopened, factory-sealed cases of 100% fruit juice concentrates, cups, and wrapped spoon straws in clean, resalable cartons may be returned or exchanged within 30 calendar days on your next scheduled route delivery with zero restocking fee. Opened foodservice cartons or broken sleeves cannot be returned under California food safety regulations.',
         ],
       },
     ],
   },
   {
-    id: 'warranty',
-    shortLabel: 'Warranty & Service',
-    title: 'Equipment Warranty & Service Policy',
+    id: 'equipment',
+    shortLabel: 'Equipment Placement',
+    title: 'Equipment Placement & Maintenance Policy',
     effectiveDate: 'Effective December 2026',
     highlights: [
-      '2-Year Parts & Labor Warranty + 5-Year Compressor Warranty on TB-100, TB-200, and TB-300 commercial units.',
+      'Turnkey placement of NSF/UL commercial slushie machines (TB-100, TB-200, TB-300) for participating consortium districts.',
+      'Includes delivery, countertop placement, Brix calibration, and cafeteria staff sanitation & operation training.',
       'Elk Grove & Sacramento County campuses receive next-business-day (within 24 business hours) technician response.',
-      'Complimentary loaner slushie machine provided for qualifying K-12 meal programs during multi-day bench repairs.',
-      'Local Elk Grove stock of food-grade gaskets, piston O-rings, and auger springs prevents lunch-line downtime.',
+      'Complimentary sanitized loaner machine provided during multi-day repairs so lunch service never stops.',
     ],
     sections: [
       {
-        heading: '1. Commercial Machine Warranty Coverage',
+        heading: '1. Turnkey Commercial Equipment Placement',
         body: [
-          'Every new TB-100 Single-Bowl, TB-200 Double-Bowl, and TB-300 Triple-Bowl commercial slushie machine sold by Tropic Beverage Distributors is backed by:',
+          'Under our Consortium Equipment Placement Program, Tropic Beverage Distributors places NSF-6 and UL/cUL certified commercial slushie machines (TB-100 Single-Bowl, TB-200 Double-Bowl, and TB-300 Triple-Bowl) at participating school cafeterias.',
+          'Placement terms are tailored to campus enrollment and projected volume, with ongoing scheduled supply of our USDA Smart Snacks 100% fruit juice concentrates.',
+        ],
+      },
+      {
+        heading: '2. Installation, Brix Calibration & Staff Training',
+        body: [
+          'Every placed machine includes delivery to your cafeteria counter, electrical verification (standard 115V NEMA 5-15P for TB-100/TB-200; dedicated 20A circuit for TB-300), initial Brix calibration training (4:1 ratio for 100% fruit juice concentrates), and laminated weekly cleaning checklists for site staff.',
+        ],
+      },
+      {
+        heading: '3. Preventative Maintenance & 24–48 Hr Technician Support',
+        body: [
+          'Because our service shop and spare-parts inventory (food-grade silicone gaskets, piston O-rings, auger springs, and evaporator seals) are stocked locally in Elk Grove, CA, districts never wait weeks for out-of-state service:',
         ],
         bullets: [
-          '2-Year Parts & Labor Warranty covering auger motors, evaporator seals, electronic thermostats, dispense levers, and electrical controls under normal school foodservice use.',
-          '5-Year Compressor Warranty covering the sealed refrigeration compressor.',
-          '90-Day Wear-Part Coverage on initial polycarbonate bowls, drip trays, and factory silicone gaskets.',
+          'Elk Grove & Sacramento County Campuses: Remote triage within 2 business hours and on-site technician dispatch within 24 business hours (next business day).',
+          'Outlying Northern California Districts (Placer, Yolo, San Joaquin & Bay Area): On-site technician visit or pre-staged unit swap within 48 business hours.',
         ],
       },
       {
-        heading: '2. Local Elk Grove Technician Response Times',
+        heading: '4. Complimentary Loaner Machine Guarantee & Care Guidelines',
         body: [
-          'Because our service bench and spare-parts inventory are located right in Elk Grove, CA, schools never wait weeks for out-of-state parts:',
-        ],
-        bullets: [
-          'Elk Grove & Sacramento County Campuses: Phone/remote triage within 2 business hours and on-site technician dispatch within 24 business hours (next business day).',
-          'Outlying Northern California Districts (Placer, Yolo, San Joaquin & Bay Area): On-site technician visit or pre-staged swap dispatch within 48 business hours.',
-        ],
-      },
-      {
-        heading: '3. K-12 Loaner Machine Program',
-        body: [
-          'We understand that a broken slushie dispenser during lunch service means lost Smart Snacks fruit participation and student revenue. For active K-12 school accounts purchasing Tropic Beverage Distributors concentrates, if a warranted machine must be pulled to our Elk Grove shop for multi-day repair, we provide a sanitized, comparable loaner unit at no equipment rental charge (subject to local route availability).',
-        ],
-      },
-      {
-        heading: '4. Preventative Maintenance & Warranty Exclusions',
-        body: [
-          'To keep warranty coverage valid, campuses should follow our included Brix calibration guide (4:1 ratio for 100% fruit juice bases; 5:1 for concession syrups—never freeze plain water without syrup, which can lock and damage the auger), sanitize bowls weekly with food-safe sanitizer, and replace bowl seal & gasket kits every 6–12 months.',
-          'Warranty does not cover damage from improper electrical supply (e.g., ungrounded extension cords or wrong voltage), freezing non-approved dairy/solid mix-ins, or physical impact/drops.',
+          'If a placed machine requires multi-day bench service at our Elk Grove shop, we provide a sanitized, comparable loaner dispenser at no equipment charge so your campus maintains daily Smart Snacks fruit participation.',
+          'To keep placed equipment operating safely and prevent auger lockups, cafeteria teams should always mix 100% fruit juice concentrates at the specified 4:1 ratio (never freeze plain water in a hopper), sanitize bowls weekly with food-safe sanitizer, and plug units directly into grounded wall outlets without unrated extension cords.',
         ],
       },
     ],
   },
 ];
 
+const POLICY_ALIASES = {
+  shipping: 'delivery',
+  warranty: 'equipment',
+};
+
 export function getPolicyById(id) {
-  return POLICIES.find((p) => p.id === id) || POLICIES[0];
+  const resolvedId = POLICY_ALIASES[id] || id;
+  return POLICIES.find((p) => p.id === resolvedId) || POLICIES[0];
 }
